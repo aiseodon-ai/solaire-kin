@@ -1,114 +1,135 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nos Réalisations - Mwangaza Power Kinshasa</title>
+    <meta name="description" content="Nos chantiers réels à Kinshasa : flat hôtel 11KVA à Ngiringiri, tableau électrique à Limete, boîte de nuit en solaire, kit famille à Mont-Ngafula. Photos réelles de nos installations.">
     <style>
         body { font-family: Arial, sans-serif; margin: 0; background: #f4f4f4; }
         header { background: linear-gradient(135deg, #0056b3, #FFD700); color: white; padding: 30px 20px; text-align: center; }
-        nav { background:#1a1a1a; padding:15px; text-align:center; position:sticky; top:0; z-index:1000; }
-        nav a { color:white; margin:0 12px; text-decoration:none; font-weight:bold; }
+        header h1 { margin: 0; font-size: 2em; }
+        nav { background:#1a1a1a; padding:15px; text-align:center; position:sticky; top:0; z-index:1000; box-shadow:0 2px 5px rgba(0,0,0,0.3); }
+        nav a { color:white; margin:0 12px; text-decoration:none; font-weight:bold; font-size:0.95em; }
         nav a.active, nav a:hover { color:#FFD700; }
         .container { max-width: 1100px; margin: 0 auto; padding: 40px 20px; }
         .section-header { border-left: 5px solid #FFD700; padding-left: 15px; margin-bottom: 25px; }
         .section-header h2 { margin:0; color:#0056b3; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
-        .card { background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 8px rgba(0,0,0,0.1); transition:0.2s; }
-        .card:hover { transform: translateY(-5px); }
-        .card img { width: 100%; height: 230px; object-fit: cover; cursor:pointer; }
-        .card-body { padding: 12px 15px; }
-        .card-body h3 { margin:0; color:#0056b3; font-size:1em; }
-        .card-body p { margin:5px 0 0; color:#666; font-size:0.9em; }
-        .tag { display:inline-block; background:#FFD700; color:#0056b3; padding:2px 8px; border-radius:20px; font-size:0.75em; font-weight:bold; margin-top:8px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .card { background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 8px rgba(0,0,0,0.1); display:flex; flex-direction:column; }
+        .card img { width: 100%; height: 230px; object-fit: cover; }
+        .card-body { padding: 15px; flex-grow:1; }
+        .card-body h3 { margin:0; color:#0056b3; font-size:1.05em; }
+        .card-body p { margin:5px 0 0; color:#555; font-size:0.95em; line-height:1.5; }
+        .tag { display:inline-block; background:#FFD700; color:#0056b3; padding:2px 10px; border-radius:20px; font-size:0.75em; font-weight:bold; margin-top:10px; }
+        .meme { display:block; background:#0056b3; color:white; text-align:center; padding:12px; text-decoration:none; font-weight:bold; margin-top:auto; }
+        .meme:hover { opacity:0.9; }
         .cta-box { background:white; padding:30px; border-radius:10px; text-align:center; margin-top:40px; box-shadow:0 4px 8px rgba(0,0,0,0.1); }
         .cta-box a { display:inline-block; background:#0056b3; color:white; padding:14px 25px; border-radius:5px; text-decoration:none; font-weight:bold; margin:10px; }
         .cta-box a.gold { background:#FFD700; color:#0056b3; }
-        footer { text-align: center; padding: 30px 20px; background: #1a1a1a; color: white; margin-top: 30px; }
+        footer { text-align: center; padding: 30px 20px; background: #1a1a1a; color: white; margin-top: 30px; line-height:1.6; }
         footer a { color: #FFD700; text-decoration: none; }
+        .wa-float { position:fixed; right:18px; bottom:18px; background:#25D366; color:white; padding:14px 20px; border-radius:50px; text-decoration:none; font-weight:bold; box-shadow:0 4px 14px rgba(0,0,0,.3); z-index:1001; }
     </style>
 </head>
 <body>
     <header><h1>⚡MWANGAZA POWER⚡</h1><p>Nos Chantiers Réalisés à Kinshasa</p></header>
     <nav>
         <a href="index.html">Accueil</a>
-        <a href="services.html">Services & Prix</a>
+        <a href="services.html">Services &amp; Prix</a>
         <a href="realisations.html" class="active">Réalisations</a>
         <a href="qui-sommes-nous.html">Qui sommes-nous</a>
         <a href="contact.html">Devis</a>
     </nav>
 
     <div class="container">
-        <div class="section-header"><h2>⚡ Nos 15 Dernières Installations</h2><p>Photos réelles de nos clients à Kinshasa</p></div>
-        
-        <div class="grid">
-            <!-- TES VRAIES PHOTOS -->
-            <div class="card"><img src="https://i.imgur.com/oAT7Ug7.jpeg" alt="11KVA Ngiringiri"><div class="card-body"><h3>Flat Hotel 11KVA</h3><p>Ngiringiri - Salle de fête + 8 chambres</p><span class="tag">11KVA</span></div></div>
-            <div class="card"><img src="https://i.imgur.com/ASt8Xl3.jpeg" alt="Tableau Limete"><div class="card-body"><h3>Tableau Électrique Neuf</h3><p>Limete - Mise aux normes complète</p><span class="tag">Électricité</span></div></div>
-            <div class="card"><img src="https://i.imgur.com/TgaGqxX.jpeg" alt="Boite de nuit"><div class="card-body"><h3>Boîte de nuit full solaire</h3><p>Kinshasa centre - Son + Lumière</p><span class="tag">3KVA</span></div></div>
-            <div class="card"><img src="https://i.imgur.com/ra53UiY.jpeg" alt="Kit maison"><div class="card-body"><h3>Kit Famille - Mont-Ngafula</h3><p>Maison 3 pièces - TV + Frigo</p><span class="tag">Kit Famille</span></div></div>
-            <div class="card"><img src="https://i.imgur.com/83EcRk5.jpeg" alt="Installation maison"><div class="card-body"><h3>Câblage Villa - Gombe</h3><p>Villa neuve - 4 chambres</p><span class="tag">Électricité</span></div></div>
-            <div class="card"><img src="https://i.imgur.com/oaNFH9n.jpeg" alt="Entretien"><div class="card-body"><h3>Entretien Panneaux - Kintambo</h3><p>+30% de rendement après nettoyage</p><span class="tag">Entretien 45$</span></div></div>
+        <div class="section-header">
+            <h2>⚡ Nos Installations Récentes</h2>
+            <p>Photos réelles de nos chantiers à Kinshasa, sans retouche</p>
+        </div>
 
-            <!-- PHOTOS PRO POUR REMPLIR - Tu remplaceras par tes photos -->
-            <div class="card"><img src="https://images.pexels.com/photos/356036/pexels-photo-356036.jpeg" alt="Panneaux toit"><div class="card-body"><h3>4 Panneaux Toit - Binza</h3><p>Installation sur tôle - 2KVA</p><span class="tag">2KVA</span></div></div>
-            <div class="card"><img src="https://images.pexels.com/photos/9875441/pexels-photo-9875441.jpeg" alt="Batterie"><div class="card-body"><h3>Batterie Lithium - Bandal</h3><p>Remplacement batterie plomb -> Lithium</p><span class="tag">Lithium</span></div></div>
-            <div class="card"><img src="https://images.pexels.com/photos/8853502/pexels-photo-8853502.jpeg" alt="Boutique"><div class="card-body"><h3>Boutique Solaire - Gambela</h3><p>Boutique + congélateur non-stop</p><span class="tag">Boutique</span></div></div>
-            <div class="card"><img src="https://images.pexels.com/photos/2574634/pexels-photo-2574634.jpeg" alt="Eglise"><div class="card-body"><h3>Église - Selembao</h3><p>Sonorisation + éclairage</p><span class="tag">Église</span></div></div>
-            <div class="card"><img src="https://images.pexels.com/photos/9800029/pexels-photo-9800029.jpeg" alt="Pompe"><div class="card-body"><h3>Pompe Solaire - Bateke</h3><p>Irrigation 2 hectares maraichage</p><span class="tag">Pompe Solaire</span></div></div>
-            <div class="card"><img src="https://images.pexels.com/photos/159397/solar-panel-array-power-sun-electricity-159397.jpeg" alt="Champ solaire"><div class="card-body"><h3>Mini Centrale - Maluku</h3><p>Ferme agricole 5KVA</p><span class="tag">5KVA</span></div></div>
-            <div class="card"><img src="https://images.pexels.com/photos/2219024/pexels-photo-2219024.jpeg" alt="Bureau"><div class="card-body"><h3>Bureau - Gombe</h3><p>Onduleur + Ordinateurs + Clim</p><span class="tag">Bureau</span></div></div>
-            <div class="card"><img src="https://images.pexels.com/photos/4319752/pexels-photo-4319752.jpeg" alt="Pharmacie"><div class="card-body"><h3>Pharmacie - Limete</h3><p>Frigos vaccins 24h/24</p><span class="tag">Pharmacie</span></div></div>
-            <div class="card"><img src="https://images.pexels.com/photos/2219024/pexels-photo-2219024.jpeg" alt="Hotel"><div class="card-body"><h3>Petit Hôtel - Matete</h3><p>6 chambres + réception</p><span class="tag">Hôtel</span></div></div>
+        <!-- Les chantiers seront complétés depuis la page admin -->
+        <div class="grid" id="liste-realisations">
+            <div class="card">
+                <img src="https://i.imgur.com/oAT7Ug7.jpeg" alt="Installation solaire 11KVA flat hôtel Ngiringiri">
+                <div class="card-body"><h3>Flat Hôtel 11KVA</h3><p>Ngiringiri - Salle de fête + 8 chambres</p><span class="tag">11KVA</span></div>
+                <a class="meme" href="https://wa.me/243816640963?text=Bonjour%20Mwangaza%20Power%2C%20j'ai%20vu%20votre%20installation%2011KVA%20a%20Ngiringiri%20et%20je%20veux%20la%20meme%20chose">Je veux la même chose</a>
+            </div>
+            <div class="card">
+                <img src="https://i.imgur.com/ASt8Xl3.jpeg" alt="Tableau électrique neuf Limete">
+                <div class="card-body"><h3>Tableau Électrique Neuf</h3><p>Limete - Mise aux normes complète</p><span class="tag">Électricité</span></div>
+                <a class="meme" href="https://wa.me/243816640963?text=Bonjour%20Mwangaza%20Power%2C%20j'ai%20vu%20votre%20tableau%20electrique%20a%20Limete%20et%20je%20veux%20la%20meme%20chose">Je veux la même chose</a>
+            </div>
+            <div class="card">
+                <img src="https://i.imgur.com/TgaGqxX.jpeg" alt="Boîte de nuit en solaire Kinshasa">
+                <div class="card-body"><h3>Boîte de nuit full solaire</h3><p>Kinshasa centre - Son + Lumière</p><span class="tag">3KVA</span></div>
+                <a class="meme" href="https://wa.me/243816640963?text=Bonjour%20Mwangaza%20Power%2C%20j'ai%20vu%20votre%20boite%20de%20nuit%20solaire%20et%20je%20veux%20la%20meme%20chose">Je veux la même chose</a>
+            </div>
+            <div class="card">
+                <img src="https://i.imgur.com/ra53UiY.jpeg" alt="Kit solaire famille Mont-Ngafula">
+                <div class="card-body"><h3>Kit Famille - Mont-Ngafula</h3><p>Maison 3 pièces - TV + Frigo</p><span class="tag">Kit Famille</span></div>
+                <a class="meme" href="https://wa.me/243816640963?text=Bonjour%20Mwangaza%20Power%2C%20j'ai%20vu%20votre%20Kit%20Famille%20a%20Mont-Ngafula%20et%20je%20veux%20la%20meme%20chose">Je veux la même chose</a>
+            </div>
+            <div class="card">
+                <img src="https://i.imgur.com/83EcRk5.jpeg" alt="Câblage électrique villa Gombe">
+                <div class="card-body"><h3>Câblage Villa - Gombe</h3><p>Villa neuve - 4 chambres</p><span class="tag">Électricité</span></div>
+                <a class="meme" href="https://wa.me/243816640963?text=Bonjour%20Mwangaza%20Power%2C%20j'ai%20vu%20votre%20cablage%20villa%20a%20Gombe%20et%20je%20veux%20la%20meme%20chose">Je veux la même chose</a>
+            </div>
+            <div class="card">
+                <img src="https://i.imgur.com/oaNFH9n.jpeg" alt="Entretien panneaux solaires Kintambo">
+                <div class="card-body"><h3>Entretien Panneaux - Kintambo</h3><p>+30% de rendement après nettoyage</p><span class="tag">Entretien 45 $</span></div>
+                <a class="meme" href="https://wa.me/243816640963?text=Bonjour%20Mwangaza%20Power%2C%20j'ai%20vu%20votre%20entretien%20de%20panneaux%20a%20Kintambo%20et%20je%20veux%20la%20meme%20chose">Je veux la même chose</a>
+            </div>
         </div>
 
         <div class="cta-box">
             <h3 style="color:#0056b3; margin-top:0;">Vous voulez le même résultat chez vous ?</h3>
-            <p>Envoyez-nous 2 photos de votre maison sur WhatsApp et on vous fait un devis en 30 min.</p>
-            <a href="https://wa.me/243816640963?text=Bonjour%20j'ai%20vu%20vos%20realisations%20et%20je%20veux%20la%20meme%20chose%20chez%20moi" class="gold">📱 Envoyer photos sur WhatsApp</a>
+            <p>Envoyez-nous 2 photos de votre maison et on vous fait un devis en 30 min.</p>
+            <a href="https://wa.me/243816640963?text=Bonjour%20Mwangaza%20Power%2C%20j'ai%20vu%20vos%20realisations%20et%20je%20veux%20la%20meme%20chose%20chez%20moi" class="gold">📱 Envoyer mes photos</a>
             <a href="contact.html">Demander Devis Gratuit</a>
         </div>
     </div>
 
-        <!-- SECTION PARTENAIRES - PRO -->
+    <!-- SECTION PARTENAIRES - PRO -->
     <div style="background:white; padding:40px 20px; margin-top:40px; border-top:1px solid #eee; border-bottom:1px solid #eee;">
         <div style="max-width:1100px; margin:0 auto; text-align:center;">
             <h3 style="color:#555; margin:0 0 10px; font-size:1em; letter-spacing:2px; text-transform:uppercase;">Nos Marques Partenaires de Confiance</h3>
             <p style="color:#999; font-size:0.9em; margin:0 0 30px;">Nous n'utilisons que du matériel certifié et garanti</p>
-            
             <div style="display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:30px 50px;">
-                <!-- Victron -->
                 <div style="text-align:center;">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Victron_Energy_logo.svg/320px-Victron_Energy_logo.svg.png" alt="Victron Energy" style="height:35px; filter:grayscale(100%); opacity:0.7;" onerror="this.style.display='none'">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Victron_Energy_logo.svg/320px-Victron_Energy_logo.svg.png" alt="Victron&#32;Energy" style="height:35px; filter:grayscale(100%); opacity:0.7;" onerror="this.style.display='none'">
                     <div style="font-weight:bold; color:#0056b3; font-size:1.1em;">VICTRON ENERGY</div>
                 </div>
-                <!-- Felicity -->
                 <div style="text-align:center;">
                     <div style="font-weight:bold; color:#000; font-size:1.2em; letter-spacing:1px;">FELICITY<span style="color:#e30613;">SOLAR</span></div>
                     <div style="font-size:0.7em; color:#666;">Lithium Battery</div>
                 </div>
-                <!-- Cworth -->
                 <div style="text-align:center;">
                     <div style="font-weight:bold; color:#0056b3; border:2px solid #0056b3; padding:3px 10px; border-radius:4px;">C-WORTH</div>
                     <div style="font-size:0.7em; color:#666;">ENERGY</div>
                 </div>
-                <!-- AllTop -->
                 <div style="text-align:center; font-weight:bold; color:#ff6600; font-size:1.2em;">AllTOP</div>
-                <!-- Goshop -->
                 <div style="text-align:center; font-weight:bold; color:#222; font-size:1.1em;">GO<span style="background:#FFD700; padding:1px 4px; border-radius:3px;">SHOP</span></div>
-                <!-- Kintech / Schneider -->
                 <div style="text-align:center;">
                     <div style="font-weight:bold; color:#333; font-size:1.1em;">Kintech</div>
                 </div>
                 <div style="text-align:center;">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Schneider_Electric_2007.svg/320px-Schneider_Electric_2007.svg.png" alt="Schneider" style="height:28px; filter:grayscale(100%); opacity:0.7;" onerror="this.style.display='none'">
-                    <div style="font-weight:bold; color:#3DCD58; font-size:1em;">Schneider Electric</div>
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Schneider_Electric_2007.svg/320px-Schneider_Electric_2007.svg.png" alt="Schneider&#32;Electric" style="height:28px; filter:grayscale(100%); opacity:0.7;" onerror="this.style.display='none'">
+                    <div style="font-weight:bold; color:#3DCD58; font-size:1em;">Schneider&#32;Electric</div>
                 </div>
             </div>
-
-            <p style="margin-top:30px; font-size:0.85em; color:#777; font-style:italic;">* Mwangaza Power est installateur agréé - Garantie fabricant respectée</p>
+            <p style="margin-top:30px; font-size:0.85em; color:#777; font-style:italic;">* Nous installons du matériel de marques reconnues, garantie fabricant respectée</p>
         </div>
     </div>
 
-    <footer><p>⚡ <strong>MWANGAZA POWER</strong> ⚡</p><p>www.mwangazapower.com | +243 816 640 963 | Kinshasa © 2026</p></footer>
+    <footer>
+        <p>⚡ <strong>MWANGAZA POWER</strong> ⚡</p>
+        <p><a href="https://mwangazapower.com">www.mwangazapower.com</a></p>
+        <p>📧 contact@mwangazapower.com | 📱 +243 816 640 963</p>
+        <p>© 2026 - Kinshasa</p>
+        <p style="font-size:0.85em;"><a href="https://digital.mwangazapower.com">Mwangaza Digital, nos services numériques</a></p>
+    </footer>
+
+    <a class="wa-float" href="https://wa.me/243816640963?text=Bonjour%20Mwangaza%20Power%2C%20je%20veux%20un%20devis">💬 Whats&#65;pp</a>
 </body>
 </html>
