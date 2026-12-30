@@ -48,7 +48,10 @@
             <p>Photos réelles de nos chantiers, sans retouche. Plus de 80 installations en 10 ans.</p>
         </div>
 
-        <!-- Les chantiers seront complétés depuis la page admin -->
+        <!-- Réalisations ajoutées depuis la page admin, affichées en premier -->
+        <div class="grid" id="liste-admin" style="margin-bottom:20px;"></div>
+
+        <!-- Contenu de secours : toujours affiché, même si la base ne répond pas -->
         <div class="grid" id="liste-realisations">
             <div class="card">
                 <img src="https://i.imgur.com/oAT7Ug7.jpeg" alt="Installation solaire 11KVA flat hôtel Ngiringiri">
@@ -84,7 +87,7 @@
 
         <div class="cta-box">
             <h3 style="color:#0056b3; margin-top:0;">Vous voulez le même résultat chez vous ?</h3>
-            <p>Envoyez-nous 2 photos de votre maison et on vous fait un devis en 30 min.</p>
+            <p>Envoyez-nous 2 photos de votre maison, réponse rapide.</p>
             <a href="https://wa.me/243816640963?text=Bonjour%20Mwangaza%20Power%2C%20j'ai%20vu%20vos%20realisations%20et%20je%20veux%20la%20meme%20chose%20chez%20moi" class="gold">📱 Envoyer mes photos</a>
             <a href="contact.html">Demander Devis Gratuit</a>
         </div>
@@ -131,5 +134,36 @@
     </footer>
 
     <a class="wa-float" href="https://wa.me/243816640963?text=Bonjour%20Mwangaza%20Power%2C%20je%20veux%20un%20devis">💬 Whats&#65;pp</a>
+
+    <script>
+    // Lecture des réalisations ajoutées depuis l'admin.
+    // Si la base ne répond pas, on ne touche à rien : les 6 chantiers de secours restent affichés.
+    (async function () {
+        const esc = t => String(t || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        try {
+            const r = await fetch('https://mwangaza-power-default-rtdb.firebaseio.com/site/realisations.json');
+            if (!r.ok) return;
+            const data = await r.json();
+            if (!data) return;
+            const items = Object.values(data)
+                .filter(d => d && d.visible)
+                .sort((a, b) => (b.creeLe || 0) - (a.creeLe || 0));
+            if (!items.length) return;
+            document.getElementById('liste-admin').innerHTML = items.map(d => {
+                const texte = encodeURIComponent("Bonjour Mwangaza Power, j'ai vu votre réalisation " + (d.titre || '') + (d.lieu ? ' à ' + d.lieu : '') + " et je veux la même chose");
+                return '<div class="card">' +
+                    (d.photo ? '<img src="' + esc(d.photo) + '" alt="' + esc(d.titre) + '" onerror="this.style.display=\'none\'">' : '') +
+                    '<div class="card-body"><h3>' + esc(d.titre) + '</h3>' +
+                    (d.lieu ? '<p><strong>' + esc(d.lieu) + '</strong></p>' : '') +
+                    (d.probleme ? '<p>Problème : ' + esc(d.probleme) + '</p>' : '') +
+                    (d.solution ? '<p>Solution : ' + esc(d.solution) + '</p>' : '') +
+                    (d.resultat ? '<p>Résultat : ' + esc(d.resultat) + '</p>' : '') +
+                    '</div>' +
+                    '<a class="meme" href="https://wa.me/243816640963?text=' + texte + '">Je veux la même chose</a>' +
+                    '</div>';
+            }).join('');
+        } catch (e) { /* base injoignable : le contenu de secours reste affiché */ }
+    })();
+    </script>
 </body>
 </html>
