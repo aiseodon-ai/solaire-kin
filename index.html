@@ -16,12 +16,20 @@
         .section-header { border-left: 5px solid #FFD700; padding-left: 15px; margin-bottom: 25px; }
         .section-header h2 { margin: 0; color: #0056b3; font-size: 1.8em; }
         .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        /* Grille offres : auto-fill garde la largeur d'une colonne, même avec une seule offre */
+        #liste-offres { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
         .card { background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 8px rgba(0,0,0,0.1); transition: transform 0.2s; display: flex; flex-direction: column; }
         .card:hover { transform: translateY(-5px); }
         .card img { width: 100%; height: 200px; object-fit: cover; }
         .card-body { padding: 15px; flex-grow: 1; }
+        .card-body p { color:#333; line-height:1.6; }
         .prix { font-size: 1.3em; color: #0056b3; font-weight: bold; }
         .commander { display: block; background: #0056b3; color: white; text-align: center; padding: 12px; text-decoration: none; border-radius: 0 0 10px 10px; margin-top: auto; font-weight: bold; }
+        /* Carte offre spéciale : bordure rouge et badge promo pour attirer l'œil */
+        .card.offre { border: 2px solid #dc3545; }
+        .badge-offre { background:#dc3545; color:white; text-align:center; padding:6px; font-weight:bold; }
+        .commander.offre-btn { background:#dc3545; }
+        .fin-offre { color:#dc3545; font-weight:bold; }
         footer { text-align: center; padding: 30px 20px; background: #1a1a1a; color: white; margin-top: 30px; line-height: 1.6; }
         footer a { color: #FFD700; text-decoration: none; }
         .wa-float { position:fixed; right:18px; bottom:18px; background:#25D366; color:white; padding:14px 20px; border-radius:50px; text-decoration:none; font-weight:bold; box-shadow:0 4px 14px rgba(0,0,0,.3); z-index:1001; }
@@ -39,6 +47,13 @@
         <a href="qui-sommes-nous.html">Qui sommes-nous</a>
         <a href="contact.html">Devis</a>
     </nav>
+
+    <!-- Offres spéciales ajoutées depuis la page admin.
+         Cette section reste invisible tant qu'aucune offre visible et non expirée n'existe. -->
+    <div class="container" id="section-offres" style="display:none;">
+        <div class="section-header"><h2>🔥 Offres Spéciales</h2><p>Pour une durée limitée</p></div>
+        <div class="grid" id="liste-offres"></div>
+    </div>
 
     <div class="container">
         <div class="section-header"><h2>⚡Nos Services</h2><p>Nos 3 services les plus demandés</p></div>
@@ -99,5 +114,27 @@
     </footer>
 
     <a class="wa-float" href="https://wa.me/243816640963?text=Bonjour%20Mwangaza%20Power%2C%20je%20veux%20un%20devis">💬 Whats&#65;pp</a>
-</body>
-</html>
+
+    <script>
+    // Lecture des offres spéciales ajoutées depuis l'admin.
+    // Une offre ne s'affiche que si elle est visible ET si sa date de fin n'est pas dépassée.
+    (async function () {
+        const esc = t => String(t || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        try {
+            const r = await fetch('https://mwangaza-power-default-rtdb.firebaseio.com/site/offres.json');
+            if (!r.ok) return;
+            const data = await r.json();
+            if (!data) return;
+            const aujourdhui = new Date();
+            aujourdhui.setHours(0, 0, 0, 0);
+            const items = Object.values(data)
+                .filter(d => d && d.visible && d.fin && new Date(d.fin + 'T23:59:59') >= aujourdhui)
+                .sort((a, b) => (b.creeLe || 0) - (a.creeLe || 0));
+            if (!items.length) return;
+            document.getElementById('liste-offres').innerHTML = items.map(d => {
+                const texte = encodeURIComponent("Bonjour Mwangaza Power, je suis intéressé par l'offre spéciale " + (d.titre || '') + (d.prix ? ' (' + d.prix + ')' : ''));
+                const finLisible = new Date(d.fin + 'T12:00:00').toLocaleDateString('fr-FR', { day:'numeric', month:'long', year:'numeric' });
+                return '<div class="card offre">' +
+                    '<div class="badge-offre">🔥 OFFRE SPÉCIALE</div>' +
+                    '<div class="card-body"><h3>' + esc(d.titre) + '</h3>' +
+                    (d.description
