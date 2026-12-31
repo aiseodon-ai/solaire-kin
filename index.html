@@ -20,7 +20,7 @@
         .card { background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 8px rgba(0,0,0,0.1); transition: transform 0.2s; display: flex; flex-direction: column; }
         .card:hover { transform: translateY(-5px); }
         .card img { width: 100%; height: 200px; object-fit: cover; }
-        .card img.flyer { height: auto; object-fit: contain; display: block; }
+        .card img.flyer { height: auto; object-fit: contain; display: block; cursor: zoom-in; }
         .card-body { padding: 15px; flex-grow: 1; }
         .card-body p { color:#333; line-height:1.6; }
         .prix { font-size: 1.3em; color: #0056b3; font-weight: bold; }
@@ -32,6 +32,10 @@
         footer { text-align: center; padding: 30px 20px; background: #1a1a1a; color: white; margin-top: 30px; line-height: 1.6; }
         footer a { color: #FFD700; text-decoration: none; }
         .wa-float { position:fixed; right:18px; bottom:18px; background:#25D366; color:white; padding:14px 20px; border-radius:50px; text-decoration:none; font-weight:bold; box-shadow:0 4px 14px rgba(0,0,0,.3); z-index:1001; }
+        /* Visionneuse flyer : image en grand par-dessus la page, sans quitter le site */
+        #visionneuse { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.92); z-index:2000; overflow:auto; text-align:center; padding:20px 10px; }
+        #visionneuse img { max-width:100%; height:auto; }
+        #visionneuse .fermer { position:fixed; top:14px; right:18px; color:white; font-size:2em; font-weight:bold; cursor:pointer; background:rgba(0,0,0,0.5); border-radius:50%; width:48px; height:48px; line-height:48px; }
     </style>
 </head>
 <body>
@@ -113,18 +117,28 @@
 
     <a class="wa-float" href="https://wa.me/243816640963?text=Bonjour%20Mwangaza%20Power%2C%20je%20veux%20un%20devis">💬 Whats&#65;pp</a>
 
+    <!-- Visionneuse : s'ouvre au clic sur un flyer, se ferme au clic sur ✕ ou sur le fond noir -->
+    <div id="visionneuse" onclick="this.style.display='none'">
+        <span class="fermer">✕</span>
+        <img id="visionneuse-img" src="" alt="Offre spéciale Mwangaza Power">
+    </div>
+
     <script>
     // Lecture des offres spéciales depuis l'admin.
     // Affichée seulement si visible ET date de fin non dépassée.
     // Une offre peut être un texte, un flyer image, ou les deux.
     (async function () {
         const esc = t => String(t || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-        // Transforme un lien de page Imgur (imgur.com/CODE)
-        // en lien direct de l'image (i.imgur.com/CODE.jpeg),
-        // pour ouvrir le flyer seul, sans les publicités Imgur.
+        // Transforme un lien de page 【entity-Imgur¦canonical_name=Imgur】 (【entity-imgur¦canonical_name=Imgur】.com/CODE)
+        // en lien direct de l'image (i.【entity-imgur¦canonical_name=Imgur】.com/CODE.jpeg).
         const lienDirect = u => {
-            const m = String(u || '').trim().match(/^https?:\/\/(?:www\.)?imgur\.com\/([A-Za-z0-9]+)\/?$/);
+            const m = String(u || '').trim().match(/^https?:\/\/(?:www\.)?【entity-imgur¦canonical_name=Imgur】\.com\/([A-Za-z0-9]+)\/?$/);
             return m ? 'https://i.imgur.com/' + m[1] + '.jpeg' : String(u || '').trim();
+        };
+        // Ouvre le flyer en grand dans la page, sans aller sur Imgur
+        window.voirFlyer = src => {
+            document.getElementById('visionneuse-img').src = src;
+            document.getElementById('visionneuse').style.display = 'block';
         };
         try {
             const r = await fetch('https://mwangaza-power-default-rtdb.firebaseio.com/site/offres.json');
@@ -144,7 +158,7 @@
                 const image = lienDirect(d.image);
                 let html = '<div class="card offre">';
                 html += '<div class="badge-offre">🔥 OFFRE SPÉCIALE</div>';
-                if (image) html += '<a href="' + esc(image) + '" target="_blank" rel="noopener"><img class="flyer" src="' + esc(image) + '" alt="' + esc(d.titre || 'Offre spéciale Mwangaza Power') + '"></a>';
+                if (image) html += '<img class="flyer" src="' + esc(image) + '" alt="' + esc(d.titre || 'Offre spéciale Mwangaza Power') + '" onclick="voirFlyer(this.src)">';
                 html += '<div class="card-body">';
                 if (d.titre) html += '<h3>' + esc(d.titre) + '</h3>';
                 if (d.description) html += '<p>' + esc(d.description) + '</p>';
