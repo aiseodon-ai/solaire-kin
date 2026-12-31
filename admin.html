@@ -16,6 +16,8 @@ button{padding:13px 20px;background:#FFD700;color:#0056b3;border:none;border-rad
 button:hover{background:#e6c200}
 button.rouge{background:#dc3545;color:#fff}
 button.gris{background:#6c757d;color:#fff}
+button.photo{background:#0056b3;color:#fff;width:100%;margin-bottom:12px}
+.apercu{max-width:220px;border-radius:8px;display:none;margin-bottom:12px}
 .item{border:1px solid #eee;border-radius:8px;padding:14px;margin-bottom:12px;line-height:1.5}
 .item img{max-width:160px;border-radius:6px;display:block;margin-bottom:8px}
 .badge{display:inline-block;padding:2px 10px;border-radius:20px;font-size:.8em;font-weight:bold}
@@ -48,7 +50,10 @@ label{font-weight:bold;color:#0056b3;display:block;margin-bottom:6px}
 <h2>Ajouter une réalisation</h2>
 <input id="rTitre" placeholder="Titre (ex: Kit Famille 3KVA)">
 <input id="rLieu" placeholder="Ville / quartier (ex: Limete, Kinshasa)">
-<input id="rPhoto" placeholder="Nom de la photo sur GitHub (ex: realisation1.jpg)">
+<input id="rPhoto" placeholder="Lien de la photo (se remplit tout seul avec le bouton ci-dessous)">
+<button type="button" class="photo" id="btnPhotoReal">📷 Choisir une photo</button>
+<input type="file" id="fichierReal" accept="image/*" style="display:none">
+<img class="apercu" id="apercuReal" alt="">
 <textarea id="rProbleme" rows="2" placeholder="Le problème du client"></textarea>
 <textarea id="rSolution" rows="2" placeholder="Notre solution"></textarea>
 <textarea id="rResultat" rows="2" placeholder="Le résultat"></textarea>
@@ -72,7 +77,10 @@ label{font-weight:bold;color:#0056b3;display:block;margin-bottom:6px}
 <input id="oTitre" placeholder="Titre de l'offre (ex: Kit Eco en promotion)">
 <input id="oPrix" placeholder="Prix promo (ex: 599 $ au lieu de 650 $)">
 <textarea id="oDesc" rows="2" placeholder="Détails de l'offre"></textarea>
-<input id="oImage" placeholder="Lien de l'image / flyer (optionnel, ex: https://i.imgur.com/xxxx.jpeg)">
+<input id="oImage" placeholder="Lien de l'image / flyer (se remplit tout seul avec le bouton ci-dessous)">
+<button type="button" class="photo" id="btnPhotoOffre">📷 Choisir un flyer</button>
+<input type="file" id="fichierOffre" accept="image/*" style="display:none">
+<img class="apercu" id="apercuOffre" alt="">
 <label>Date de fin de l'offre</label>
 <input type="date" id="oFin">
 <select id="oVisible"><option value="true">Visible sur le site</option><option value="false">Cachée pour le moment</option></select>
@@ -110,6 +118,42 @@ function msg(texte, ok){
   setTimeout(() => m.style.display = 'none', 6000);
   window.scrollTo({top:0, behavior:'smooth'});
 }
+
+// --- Bouton photo : envoi direct dans ton armoire Cloudinary ---
+// py6z7ntg = nom de ton armoire, mwangaza_admin = ta clé d'envoi
+async function envoyerPhoto(fichier, champLien, apercu, bouton){
+  const texteBouton = bouton.textContent;
+  bouton.textContent = '⏳ Envoi de la photo...';
+  bouton.disabled = true;
+  try {
+    const paquet = new FormData();
+    paquet.append('file', fichier);
+    paquet.append('upload_preset', 'mwangaza_admin');
+    const r = await fetch('https://api.cloudinary.com/v1_1/py6z7ntg/image/upload', { method:'POST', body:paquet });
+    const reponse = await r.json();
+    if (!r.ok || !reponse.secure_url) throw new Error(reponse.error ? reponse.error.message : 'envoi refusé');
+    $(champLien).value = reponse.secure_url;
+    const img = $(apercu);
+    img.src = reponse.secure_url;
+    img.style.display = 'block';
+    msg('✅ Photo envoyée dans ton armoire, lien rempli automatiquement.', true);
+  } catch(e) {
+    msg('❌ Envoi de la photo échoué : ' + e.message, false);
+  }
+  bouton.textContent = texteBouton;
+  bouton.disabled = false;
+}
+function brancherBoutonPhoto(boutonId, fichierId, champLien, apercu){
+  $(boutonId).onclick = () => $(fichierId).click();
+  $(fichierId).onchange = () => {
+    const fichier = $(fichierId).files[0];
+    if (fichier) envoyerPhoto(fichier, champLien, apercu, $(boutonId));
+    $(fichierId).value = '';
+  };
+}
+brancherBoutonPhoto('btnPhotoReal', 'fichierReal', 'rPhoto', 'apercuReal');
+brancherBoutonPhoto('btnPhotoOffre', 'fichierOffre', 'oImage', 'apercuOffre');
+
 $('loginBtn').onclick = async () => {
   try {
     await auth.signInWithEmailAndPassword($('email').value.trim(), $('password').value);
@@ -133,6 +177,8 @@ async function ajouter(chemin, donnees, champs){
   try {
     await db.ref(chemin).push({...donnees, creeLe: Date.now()});
     champs.forEach(id => $(id).value = '');
+    $('apercuReal').style.display = 'none';
+    $('apercuOffre').style.display = 'none';
     msg('✅ Enregistré dans la base.', true);
   } catch(e) { msg('❌ Erreur : ' + e.message, false); }
 }
@@ -152,7 +198,6 @@ $('addService').onclick = () => {
   }, ['sNom','sPrix','sDesc']);
 };
 $('addOffre').onclick = () => {
-  // Titre OU flyer suffit, mais la date de fin reste obligatoire
   if ((!$('oTitre').value.trim() && !$('oImage').value.trim()) || !$('oFin').value) return msg('❌ Mets un titre ou un flyer, et la date de fin.', false);
   ajouter('site/offres', {
     titre:$('oTitre').value.trim(), prix:$('oPrix').value.trim(), description:$('oDesc').value.trim(),
