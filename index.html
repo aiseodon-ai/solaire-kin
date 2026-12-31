@@ -32,7 +32,6 @@
         footer { text-align: center; padding: 30px 20px; background: #1a1a1a; color: white; margin-top: 30px; line-height: 1.6; }
         footer a { color: #FFD700; text-decoration: none; }
         .wa-float { position:fixed; right:18px; bottom:18px; background:#25D366; color:white; padding:14px 20px; border-radius:50px; text-decoration:none; font-weight:bold; box-shadow:0 4px 14px rgba(0,0,0,.3); z-index:1001; }
-        /* Visionneuse flyer : image en grand par-dessus la page, sans quitter le site */
         #visionneuse { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.92); z-index:2000; overflow:auto; text-align:center; padding:20px 10px; }
         #visionneuse img { max-width:100%; height:auto; }
         #visionneuse .fermer { position:fixed; top:14px; right:18px; color:white; font-size:2em; font-weight:bold; cursor:pointer; background:rgba(0,0,0,0.5); border-radius:50%; width:48px; height:48px; line-height:48px; }
@@ -68,7 +67,9 @@
 
     <div class="container">
         <div class="section-header"><h2>⚡ Nos Réalisations</h2><p>Aperçu de nos chantiers</p></div>
-        <div class="grid">
+        <!-- Rempli automatiquement par les 3 derniers chantiers de l'admin.
+             Les 3 cartes ci-dessous sont le secours si le cahier est vide. -->
+        <div class="grid" id="apercu-realisations">
             <div class="card"><img src="https://i.imgur.com/oAT7Ug7.jpeg" alt="Installation solaire 11KVA à Ngiringiri"><div class="card-body"><h3>Installation 11KVA - Ngiringiri</h3></div><a href="realisations.html" class="commander">Voir toutes nos réalisations</a></div>
             <div class="card"><img src="https://i.imgur.com/ASt8Xl3.jpeg" alt="Tableau électrique neuf à Limete"><div class="card-body"><h3>Tableau Électrique - Limete</h3></div><a href="realisations.html" class="commander">Voir toutes nos réalisations</a></div>
             <div class="card"><img src="https://i.imgur.com/TgaGqxX.jpeg" alt="Boîte de nuit en solaire"><div class="card-body"><h3>Boite de nuit solaire - Kinshasa</h3></div><a href="realisations.html" class="commander">Voir toutes nos réalisations</a></div>
@@ -117,29 +118,26 @@
 
     <a class="wa-float" href="https://wa.me/243816640963?text=Bonjour%20Mwangaza%20Power%2C%20je%20veux%20un%20devis">💬 Whats&#65;pp</a>
 
-    <!-- Visionneuse : s'ouvre au clic sur un flyer, se ferme au clic sur ✕ ou sur le fond noir -->
     <div id="visionneuse" onclick="this.style.display='none'">
         <span class="fermer">✕</span>
         <img id="visionneuse-img" src="" alt="Offre spéciale Mwangaza Power">
     </div>
 
     <script>
-    // Lecture des offres spéciales depuis l'admin.
-    // Affichée seulement si visible ET date de fin non dépassée.
-    // Une offre peut être un texte, un flyer image, ou les deux.
+    // Outils communs aux offres et à l'aperçu réalisations
+    const esc = t => String(t || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const lienDirect = u => {
+        const m = String(u || '').trim().match(/^https?:\/\/(?:www\.)?imgur\.com\/([A-Za-z0-9]+)\/?$/);
+        return m ? 'https://i.imgur.com/' + m[1] + '.jpeg' : String(u || '').trim();
+    };
+    window.voirFlyer = src => {
+        document.getElementById('visionneuse-img').src = src;
+        document.getElementById('visionneuse').style.display = 'block';
+    };
+
+    // 1) Offres spéciales : visible ET date de fin non dépassée.
+    //    Texte, flyer, ou les deux.
     (async function () {
-        const esc = t => String(t || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-        // Transforme un lien de page 【entity-Imgur¦canonical_name=Imgur】 (【entity-imgur¦canonical_name=Imgur】.com/CODE)
-        // en lien direct de l'image (i.【entity-imgur¦canonical_name=Imgur】.com/CODE.jpeg).
-        const lienDirect = u => {
-            const m = String(u || '').trim().match(/^https?:\/\/(?:www\.)?【entity-imgur¦canonical_name=Imgur】\.com\/([A-Za-z0-9]+)\/?$/);
-            return m ? 'https://i.imgur.com/' + m[1] + '.jpeg' : String(u || '').trim();
-        };
-        // Ouvre le flyer en grand dans la page, sans aller sur Imgur
-        window.voirFlyer = src => {
-            document.getElementById('visionneuse-img').src = src;
-            document.getElementById('visionneuse').style.display = 'block';
-        };
         try {
             const r = await fetch('https://mwangaza-power-default-rtdb.firebaseio.com/site/offres.json');
             if (!r.ok) return;
@@ -168,6 +166,30 @@
                 return html;
             }).join('');
             document.getElementById('section-offres').style.display = 'block';
+        } catch (e) { }
+    })();
+
+    // 2) Aperçu réalisations : les 3 derniers chantiers visibles
+    //    avec photo, ajoutés depuis l'admin, les plus récents d'abord.
+    //    Si le cahier est vide, les cartes de secours restent affichées.
+    (async function () {
+        try {
+            const r = await fetch('https://mwangaza-power-default-rtdb.firebaseio.com/site/realisations.json');
+            if (!r.ok) return;
+            const data = await r.json();
+            if (!data) return;
+            const items = Object.values(data)
+                .filter(d => d && d.visible && d.photo)
+                .sort((a, b) => (b.creeLe || 0) - (a.creeLe || 0))
+                .slice(0, 3);
+            if (!items.length) return;
+            document.getElementById('apercu-realisations').innerHTML = items.map(d => {
+                const titre = esc(d.titre) + (d.lieu ? ' - ' + esc(d.lieu) : '');
+                return '<div class="card">' +
+                    '<img src="' + esc(lienDirect(d.photo)) + '" alt="' + titre + '">' +
+                    '<div class="card-body"><h3>' + titre + '</h3></div>' +
+                    '<a href="realisations.html" class="commander">Voir toutes nos réalisations</a></div>';
+            }).join('');
         } catch (e) { }
     })();
     </script>
