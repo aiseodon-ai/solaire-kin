@@ -16,6 +16,8 @@
         .section-header { border-left: 5px solid #FFD700; padding-left: 15px; margin-bottom: 25px; }
         .section-header h2 { margin: 0; color: #0056b3; }
         .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px; }
+        /* Grille admin : auto-fill garde la largeur d'une colonne, même avec une seule carte */
+        #liste-services-admin { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
         .card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.1); display:flex; flex-direction:column; border:1px solid #eee; }
         .card.populaire { border:2px solid #FFD700; }
         .badge { background:#FFD700; color:#0056b3; text-align:center; padding:6px; font-weight:bold; font-size:0.9em; }
@@ -23,6 +25,7 @@
         .card-body { padding: 20px; flex-grow:1; }
         .card-body h3 { color: #0056b3; margin:0 0 10px; }
         .card-body ul { padding-left:18px; margin:10px 0; color:#333; line-height:1.6; }
+        .card-body p { color:#333; line-height:1.6; }
         .prix { font-size: 1.6em; color: #0056b3; font-weight: bold; margin:15px 0 5px; }
         .prix span { font-size:0.6em; color:#666; font-weight:normal; }
         .commander { display: block; background: #0056b3; color: white; text-align: center; padding: 14px; text-decoration: none; font-weight: bold; margin-top:auto; }
@@ -127,6 +130,13 @@
         </div>
     </div>
 
+    <!-- Services ajoutés depuis la page admin.
+         Cette section reste invisible tant qu'aucun service visible n'existe dans l'admin. -->
+    <div class="container" id="section-services-admin" style="display:none;">
+        <div class="section-header"><h2>🆕 Nouveaux Services</h2></div>
+        <div class="grid" id="liste-services-admin"></div>
+    </div>
+
     <!-- SECTION PARTENAIRES - PRO -->
     <div style="background:white; padding:40px 20px; margin-top:40px; border-top:1px solid #eee; border-bottom:1px solid #eee;">
         <div style="max-width:1100px; margin:0 auto; text-align:center;">
@@ -168,5 +178,35 @@
     </footer>
 
     <a class="wa-float" href="https://wa.me/243816640963?text=Bonjour%20Mwangaza%20Power%2C%20je%20veux%20un%20devis">💬 Whats&#65;pp</a>
+
+    <script>
+    // Lecture des services ajoutés depuis l'admin.
+    // Si la base ne répond pas ou si aucun service n'est visible,
+    // la section reste invisible et les services de secours restent affichés.
+    (async function () {
+        const esc = t => String(t || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        try {
+            const r = await fetch('https://mwangaza-power-default-rtdb.firebaseio.com/site/services.json');
+            if (!r.ok) return;
+            const data = await r.json();
+            if (!data) return;
+            const items = Object.values(data)
+                .filter(d => d && d.visible)
+                .sort((a, b) => (b.creeLe || 0) - (a.creeLe || 0));
+            if (!items.length) return;
+            document.getElementById('liste-services-admin').innerHTML = items.map(d => {
+                const texte = encodeURIComponent('Bonjour Mwangaza Power, je suis intéressé par le service ' + (d.nom || '') + (d.prix ? ' (' + d.prix + ')' : ''));
+                return '<div class="card"><div class="card-body">' +
+                    '<h3>' + esc(d.nom) + '</h3>' +
+                    (d.description ? '<p>' + esc(d.description) + '</p>' : '') +
+                    (d.prix ? '<p class="prix">' + esc(d.prix) + '</p>' : '') +
+                    '</div>' +
+                    '<a class="commander" href="https://wa.me/243816640963?text=' + texte + '">Demander ce service</a>' +
+                    '</div>';
+            }).join('');
+            document.getElementById('section-services-admin').style.display = 'block';
+        } catch (e) { /* base injoignable : les services de secours restent affichés */ }
+    })();
+    </script>
 </body>
 </html>
