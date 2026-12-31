@@ -20,7 +20,6 @@
         .card { background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 8px rgba(0,0,0,0.1); transition: transform 0.2s; display: flex; flex-direction: column; }
         .card:hover { transform: translateY(-5px); }
         .card img { width: 100%; height: 200px; object-fit: cover; }
-        /* Flyer d'offre : image entière, jamais coupée */
         .card img.flyer { height: auto; object-fit: contain; display: block; }
         .card-body { padding: 15px; flex-grow: 1; }
         .card-body p { color:#333; line-height:1.6; }
@@ -120,6 +119,13 @@
     // Une offre peut être un texte, un flyer image, ou les deux.
     (async function () {
         const esc = t => String(t || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        // Transforme un lien de page Imgur (imgur.com/CODE)
+        // en lien direct de l'image (i.imgur.com/CODE.jpeg),
+        // pour ouvrir le flyer seul, sans les publicités Imgur.
+        const lienDirect = u => {
+            const m = String(u || '').trim().match(/^https?:\/\/(?:www\.)?imgur\.com\/([A-Za-z0-9]+)\/?$/);
+            return m ? 'https://i.imgur.com/' + m[1] + '.jpeg' : String(u || '').trim();
+        };
         try {
             const r = await fetch('https://mwangaza-power-default-rtdb.firebaseio.com/site/offres.json');
             if (!r.ok) return;
@@ -135,9 +141,10 @@
                 const nomOffre = d.titre ? 'l\'offre spéciale ' + d.titre : 'votre offre spéciale';
                 const texte = encodeURIComponent("Bonjour Mwangaza Power, je suis intéressé par " + nomOffre + (d.prix ? ' (' + d.prix + ')' : ''));
                 const finLisible = new Date(d.fin + 'T12:00:00').toLocaleDateString('fr-FR', { day:'numeric', month:'long', year:'numeric' });
+                const image = lienDirect(d.image);
                 let html = '<div class="card offre">';
                 html += '<div class="badge-offre">🔥 OFFRE SPÉCIALE</div>';
-                if (d.image) html += '<a href="' + esc(d.image) + '" target="_blank" rel="noopener"><img class="flyer" src="' + esc(d.image) + '" alt="' + esc(d.titre || 'Offre spéciale Mwangaza Power') + '"></a>';
+                if (image) html += '<a href="' + esc(image) + '" target="_blank" rel="noopener"><img class="flyer" src="' + esc(image) + '" alt="' + esc(d.titre || 'Offre spéciale Mwangaza Power') + '"></a>';
                 html += '<div class="card-body">';
                 if (d.titre) html += '<h3>' + esc(d.titre) + '</h3>';
                 if (d.description) html += '<p>' + esc(d.description) + '</p>';
