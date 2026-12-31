@@ -72,6 +72,7 @@ label{font-weight:bold;color:#0056b3;display:block;margin-bottom:6px}
 <input id="oTitre" placeholder="Titre de l'offre (ex: Kit Eco en promotion)">
 <input id="oPrix" placeholder="Prix promo (ex: 599 $ au lieu de 650 $)">
 <textarea id="oDesc" rows="2" placeholder="Détails de l'offre"></textarea>
+<input id="oImage" placeholder="Lien de l'image / flyer (optionnel, ex: https://i.imgur.com/xxxx.jpeg)">
 <label>Date de fin de l'offre</label>
 <input type="date" id="oFin">
 <select id="oVisible"><option value="true">Visible sur le site</option><option value="false">Cachée pour le moment</option></select>
@@ -151,11 +152,13 @@ $('addService').onclick = () => {
   }, ['sNom','sPrix','sDesc']);
 };
 $('addOffre').onclick = () => {
-  if (!$('oTitre').value.trim() || !$('oFin').value) return msg('❌ Titre et date de fin obligatoires.', false);
+  // Titre OU flyer suffit, mais la date de fin reste obligatoire
+  if ((!$('oTitre').value.trim() && !$('oImage').value.trim()) || !$('oFin').value) return msg('❌ Mets un titre ou un flyer, et la date de fin.', false);
   ajouter('site/offres', {
     titre:$('oTitre').value.trim(), prix:$('oPrix').value.trim(), description:$('oDesc').value.trim(),
+    image:$('oImage').value.trim(),
     fin:$('oFin').value, visible:$('oVisible').value === 'true'
-  }, ['oTitre','oPrix','oDesc','oFin']);
+  }, ['oTitre','oPrix','oDesc','oImage','oFin']);
 };
 window.basculer = (chemin, id, visible) => db.ref(chemin + '/' + id + '/visible').set(!visible);
 window.supprimer = (chemin, id) => { if (confirm('Supprimer définitivement ?')) db.ref(chemin + '/' + id).remove(); };
@@ -183,6 +186,7 @@ function charger(){
   afficher('site/services', 'listeServices', d =>
     '<strong>' + esc(d.nom) + '</strong> : ' + esc(d.prix) + '<br>' + esc(d.description));
   afficher('site/offres', 'listeOffres', d =>
+    (d.image ? '<img src="' + esc(d.image) + '" alt="">' : '') +
     '<strong>' + esc(d.titre) + '</strong> : ' + esc(d.prix) + '<br>' + esc(d.description) + '<br>Fin : ' + esc(d.fin));
 }
 </script>
