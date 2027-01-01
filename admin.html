@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr">
-<head> 
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Admin - Mwangaza Power</title>
@@ -25,30 +25,26 @@ button.photo{background:#0056b3;color:#fff;width:100%;margin-bottom:12px}
 .cache{background:#f8d7da;color:#721c24}
 #message{display:none;text-align:center;padding:12px;border-radius:5px;font-weight:bold;margin-bottom:16px}
 label{font-weight:bold;color:#0056b3;display:block;margin-bottom:6px}
+.case{display:flex;gap:10px;align-items:center;font-weight:bold;color:#0056b3;margin-bottom:12px}
+.case input{width:auto;margin:0}
 </style>
 </head>
 <body>
 <header><h1>⚡ ADMIN MWANGAZA POWER ⚡</h1><p id="etat">Connexion requise</p></header>
 <div class="container">
 <p id="message"></p>
-
 <div class="card" id="loginCard">
 <h2>Connexion admin</h2>
 <input type="email" id="email" placeholder="Ton email admin">
 <input type="password" id="password" placeholder="Ton mot de passe">
 <button id="loginBtn" style="width:100%">Se connecter</button>
 </div>
-
 <div id="adminZone" style="display:none">
-<div class="card">
-<h2>Tu es connecté ✅</h2>
-<p id="qui"></p>
-<button class="gris" id="logoutBtn">Se déconnecter</button>
-</div>
+<div class="card"><h2>Tu es connecté ✅</h2><p id="qui"></p><button class="gris" id="logoutBtn">Se déconnecter</button></div>
 
 <div class="card">
 <h2>Ajouter une réalisation</h2>
-<input id="rTitre" placeholder="Titre (ex: Kit Famille 3KVA)">
+<input id="rTitre" placeholder="Titre (ex: Kit Basique 3KVA)">
 <input id="rLieu" placeholder="Ville / quartier (ex: Limete, Kinshasa)">
 <input id="rPhoto" placeholder="Lien de la photo (se remplit tout seul avec le bouton ci-dessous)">
 <button type="button" class="photo" id="btnPhotoReal">📷 Choisir une photo</button>
@@ -62,13 +58,34 @@ label{font-weight:bold;color:#0056b3;display:block;margin-bottom:6px}
 <div id="listeReal" style="margin-top:20px"></div>
 </div>
 
+<!-- MODULE SERVICES UNIFIÉ : kits + services, source unique pour services.html et l'accueil -->
 <div class="card">
-<h2>Ajouter un service</h2>
-<input id="sNom" placeholder="Nom du service (ex: Entretien panneaux)">
-<input id="sPrix" placeholder="Prix (ex: dès 25 $)">
-<textarea id="sDesc" rows="3" placeholder="Description courte"></textarea>
-<select id="sVisible"><option value="true">Visible sur le site</option><option value="false">Caché (clim, groupe, en préparation)</option></select>
-<button id="addService">Ajouter le service</button>
+<h2 id="titreFormService">Ajouter un kit ou un service</h2>
+<label>1. Catégorie</label>
+<select id="sCategorie"><option value="kit">Kit</option><option value="service">Service</option></select>
+<label>2. Titre</label>
+<input id="sTitre" placeholder="Ex: Kit Basique, ou Entretien &amp; Nettoyage Panneau">
+<label>3. Prix</label>
+<input id="sPrix" placeholder="Ex: 1 250 $, À partir de 25 $, Sur Devis">
+<label>4. Petite mention du prix (peut rester vide)</label>
+<input id="sMention" placeholder="Ex: Installation incluse, Visite gratuite à Kinshasa, / intervention">
+<label>5. Détails : une ligne par détail</label>
+<textarea id="sDetails" rows="5" placeholder="✅ 2 Panneaux 400W + Batterie Lithium 200Ah&#10;✅ TV, Ventilo, 6 Ampoules, Frigo petit&#10;✅ Autonomie 10-12h / jour"></textarea>
+<label>6. Photo</label>
+<input id="sPhoto" placeholder="Lien de la photo (se remplit tout seul avec le bouton ci-dessous)">
+<button type="button" class="photo" id="btnPhotoService">📷 Choisir une photo</button>
+<input type="file" id="fichierService" accept="image/*" style="display:none">
+<img class="apercu" id="apercuService" alt="">
+<label>7. Badge (peut rester vide)</label>
+<input id="sBadge" placeholder="Ex: ⭐ LE PLUS DEMANDÉ">
+<label>8. Texte du bouton</label>
+<input id="sBouton" placeholder="Ex: Commander ce Kit, Réserver Nettoyage, Demander Devis Élec">
+<label>9. Ordre d'affichage (1 = en premier)</label>
+<input id="sOrdre" type="number" min="1" value="1">
+<label class="case"><input type="checkbox" id="sVisible" checked> 10. Visible sur le site</label>
+<label class="case"><input type="checkbox" id="sAccueil"> 11. Mettre en avant sur l'accueil</label>
+<button id="addService">Ajouter</button>
+<button class="gris" id="cancelEditService" style="display:none">Annuler la modification</button>
 <div id="listeServices" style="margin-top:20px"></div>
 </div>
 
@@ -89,150 +106,46 @@ label{font-weight:bold;color:#0056b3;display:block;margin-bottom:6px}
 </div>
 </div>
 </div>
-
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
-// Clé de connexion de ton projet Firebase (ce n'est pas un mot de passe)
-const firebaseConfig = {
-  apiKey: "AIzaSyAQL_BaBkXha_enX3w82Tts7WWdzNpBorA",
-  authDomain: "mwangaza-power.firebaseapp.com",
-  databaseURL: "https://mwangaza-power-default-rtdb.firebaseio.com",
-  projectId: "mwangaza-power",
-  storageBucket: "mwangaza-power.firebasestorage.app",
-  messagingSenderId: "782504557144",
-  appId: "1:782504557144:web:0ddc8c1b2ad812638a282d"
-};
+const firebaseConfig={apiKey:"AIzaSyAQL_BaBkXha_enX3w82Tts7WWdzNpBorA",authDomain:"mwangaza-power.firebaseapp.com",databaseURL:"https://mwangaza-power-default-rtdb.firebaseio.com",projectId:"mwangaza-power",storageBucket:"mwangaza-power.firebasestorage.app",messagingSenderId:"782504557144",appId:"1:782504557144:web:0ddc8c1b2ad812638a282d"};
 firebase.initializeApp(firebaseConfig);
-const auth = firebase.auth();
-const db = firebase.database();
-const $ = id => document.getElementById(id);
-const esc = t => String(t||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function msg(texte, ok){
-  const m = $('message');
-  m.style.display = 'block';
-  m.style.background = ok ? '#d4edda' : '#f8d7da';
-  m.style.color = ok ? '#155724' : '#721c24';
-  m.textContent = texte;
-  setTimeout(() => m.style.display = 'none', 6000);
-  window.scrollTo({top:0, behavior:'smooth'});
-}
-
-// --- Bouton photo : envoi direct dans ton armoire Cloudinary ---
-// py6z7ntg = nom de ton armoire, mwangaza_admin = ta clé d'envoi
-async function envoyerPhoto(fichier, champLien, apercu, bouton){
-  const texteBouton = bouton.textContent;
-  bouton.textContent = '⏳ Envoi de la photo...';
-  bouton.disabled = true;
-  try {
-    const paquet = new FormData();
-    paquet.append('file', fichier);
-    paquet.append('upload_preset', 'mwangaza_admin');
-    const r = await fetch('https://api.cloudinary.com/v1_1/py6z7ntg/image/upload', { method:'POST', body:paquet });
-    const reponse = await r.json();
-    if (!r.ok || !reponse.secure_url) throw new Error(reponse.error ? reponse.error.message : 'envoi refusé');
-    $(champLien).value = reponse.secure_url;
-    const img = $(apercu);
-    img.src = reponse.secure_url;
-    img.style.display = 'block';
-    msg('✅ Photo envoyée dans ton armoire, lien rempli automatiquement.', true);
-  } catch(e) {
-    msg('❌ Envoi de la photo échoué : ' + e.message, false);
-  }
-  bouton.textContent = texteBouton;
-  bouton.disabled = false;
-}
-function brancherBoutonPhoto(boutonId, fichierId, champLien, apercu){
-  $(boutonId).onclick = () => $(fichierId).click();
-  $(fichierId).onchange = () => {
-    const fichier = $(fichierId).files[0];
-    if (fichier) envoyerPhoto(fichier, champLien, apercu, $(boutonId));
-    $(fichierId).value = '';
-  };
-}
-brancherBoutonPhoto('btnPhotoReal', 'fichierReal', 'rPhoto', 'apercuReal');
-brancherBoutonPhoto('btnPhotoOffre', 'fichierOffre', 'oImage', 'apercuOffre');
-
-$('loginBtn').onclick = async () => {
-  try {
-    await auth.signInWithEmailAndPassword($('email').value.trim(), $('password').value);
-  } catch(e) { msg('❌ Connexion refusée : vérifie email et mot de passe.', false); }
+const auth=firebase.auth(),db=firebase.database(),$=id=>document.getElementById(id);
+const esc=t=>String(t||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let servicesData={},serviceEnEdition=null;
+function msg(texte,ok){const m=$('message');m.style.display='block';m.style.background=ok?'#d4edda':'#f8d7da';m.style.color=ok?'#155724':'#721c24';m.textContent=texte;setTimeout(()=>m.style.display='none',6000);window.scrollTo({top:0,behavior:'smooth'});}
+async function envoyerPhoto(fichier,champLien,apercu,bouton){const t=bouton.textContent;bouton.textContent='⏳ Envoi de la photo...';bouton.disabled=true;try{const p=new FormData();p.append('file',fichier);p.append('upload_preset','mwangaza_admin');const r=await fetch('https://api.cloudinary.com/v1_1/py6z7ntg/image/upload',{method:'POST',body:p});const rep=await r.json();if(!r.ok||!rep.secure_url)throw new Error(rep.error?rep.error.message:'envoi refusé');$(champLien).value=rep.secure_url;const img=$(apercu);img.src=rep.secure_url;img.style.display='block';msg('✅ Photo envoyée, lien rempli automatiquement.',true);}catch(e){msg('❌ Envoi échoué : '+e.message,false);}bouton.textContent=t;bouton.disabled=false;}
+function brancher(b,f,c,a){$(b).onclick=()=>$(f).click();$(f).onchange=()=>{const fichier=$(f).files[0];if(fichier)envoyerPhoto(fichier,c,a,$(b));$(f).value='';};}
+brancher('btnPhotoReal','fichierReal','rPhoto','apercuReal');
+brancher('btnPhotoService','fichierService','sPhoto','apercuService');
+brancher('btnPhotoOffre','fichierOffre','oImage','apercuOffre');
+$('loginBtn').onclick=async()=>{try{await auth.signInWithEmailAndPassword($('email').value.trim(),$('password').value);}catch(e){msg('❌ Connexion refusée : vérifie email et mot de passe.',false);}};
+$('logoutBtn').onclick=()=>auth.signOut();
+auth.onAuthStateChanged(user=>{if(user){$('loginCard').style.display='none';$('adminZone').style.display='block';$('etat').textContent='Connecté';$('qui').textContent='Compte : '+user.email;charger();}else{$('loginCard').style.display='block';$('adminZone').style.display='none';$('etat').textContent='Connexion requise';}});
+async function ajouter(chemin,donnees,champs){try{await db.ref(chemin).push({...donnees,creeLe:Date.now()});champs.forEach(id=>$(id).value='');$('apercuReal').style.display='none';$('apercuOffre').style.display='none';msg('✅ Enregistré dans la base.',true);}catch(e){msg('❌ Erreur : '+e.message,false);}}
+$('addReal').onclick=()=>{if(!$('rTitre').value.trim())return msg('❌ Écris au moins le titre.',false);ajouter('site/realisations',{titre:$('rTitre').value.trim(),lieu:$('rLieu').value.trim(),photo:$('rPhoto').value.trim(),probleme:$('rProbleme').value.trim(),solution:$('rSolution').value.trim(),resultat:$('rResultat').value.trim(),visible:$('rVisible').value==='true'},['rTitre','rLieu','rPhoto','rProbleme','rSolution','rResultat']);};
+function viderFormService(){['sTitre','sPrix','sMention','sDetails','sPhoto','sBadge','sBouton'].forEach(id=>$(id).value='');$('sCategorie').value='kit';$('sOrdre').value=1;$('sVisible').checked=true;$('sAccueil').checked=false;$('apercuService').style.display='none';serviceEnEdition=null;$('titreFormService').textContent='Ajouter un kit ou un service';$('addService').textContent='Ajouter';$('cancelEditService').style.display='none';}
+$('cancelEditService').onclick=viderFormService;
+$('addService').onclick=async()=>{
+ if(!$('sTitre').value.trim())return msg('❌ Écris au moins le titre.',false);
+ const donnees={categorie:$('sCategorie').value,titre:$('sTitre').value.trim(),prix:$('sPrix').value.trim(),mention:$('sMention').value.trim(),details:$('sDetails').value.trim(),photo:$('sPhoto').value.trim(),badge:$('sBadge').value.trim(),bouton:$('sBouton').value.trim(),ordre:Number($('sOrdre').value)||99,visible:$('sVisible').checked,accueil:$('sAccueil').checked};
+ try{
+  if(serviceEnEdition){await db.ref('site/services/'+serviceEnEdition).update(donnees);msg('✅ Modification enregistrée.',true);}
+  else{await db.ref('site/services').push({...donnees,creeLe:Date.now()});msg('✅ Enregistré dans la base.',true);}
+  viderFormService();
+ }catch(e){msg('❌ Erreur : '+e.message,false);}
 };
-$('logoutBtn').onclick = () => auth.signOut();
-auth.onAuthStateChanged(user => {
-  if (user) {
-    $('loginCard').style.display = 'none';
-    $('adminZone').style.display = 'block';
-    $('etat').textContent = 'Connecté';
-    $('qui').textContent = 'Compte : ' + user.email;
-    charger();
-  } else {
-    $('loginCard').style.display = 'block';
-    $('adminZone').style.display = 'none';
-    $('etat').textContent = 'Connexion requise';
-  }
-});
-async function ajouter(chemin, donnees, champs){
-  try {
-    await db.ref(chemin).push({...donnees, creeLe: Date.now()});
-    champs.forEach(id => $(id).value = '');
-    $('apercuReal').style.display = 'none';
-    $('apercuOffre').style.display = 'none';
-    msg('✅ Enregistré dans la base.', true);
-  } catch(e) { msg('❌ Erreur : ' + e.message, false); }
-}
-$('addReal').onclick = () => {
-  if (!$('rTitre').value.trim()) return msg('❌ Écris au moins le titre.', false);
-  ajouter('site/realisations', {
-    titre:$('rTitre').value.trim(), lieu:$('rLieu').value.trim(), photo:$('rPhoto').value.trim(),
-    probleme:$('rProbleme').value.trim(), solution:$('rSolution').value.trim(), resultat:$('rResultat').value.trim(),
-    visible:$('rVisible').value === 'true'
-  }, ['rTitre','rLieu','rPhoto','rProbleme','rSolution','rResultat']);
-};
-$('addService').onclick = () => {
-  if (!$('sNom').value.trim()) return msg('❌ Écris au moins le nom du service.', false);
-  ajouter('site/services', {
-    nom:$('sNom').value.trim(), prix:$('sPrix').value.trim(), description:$('sDesc').value.trim(),
-    visible:$('sVisible').value === 'true'
-  }, ['sNom','sPrix','sDesc']);
-};
-$('addOffre').onclick = () => {
-  if ((!$('oTitre').value.trim() && !$('oImage').value.trim()) || !$('oFin').value) return msg('❌ Mets un titre ou un flyer, et la date de fin.', false);
-  ajouter('site/offres', {
-    titre:$('oTitre').value.trim(), prix:$('oPrix').value.trim(), description:$('oDesc').value.trim(),
-    image:$('oImage').value.trim(),
-    fin:$('oFin').value, visible:$('oVisible').value === 'true'
-  }, ['oTitre','oPrix','oDesc','oImage','oFin']);
-};
-window.basculer = (chemin, id, visible) => db.ref(chemin + '/' + id + '/visible').set(!visible);
-window.supprimer = (chemin, id) => { if (confirm('Supprimer définitivement ?')) db.ref(chemin + '/' + id).remove(); };
-function afficher(chemin, zone, rendu){
-  db.ref(chemin).on('value', snap => {
-    const data = snap.val() || {};
-    const ids = Object.keys(data);
-    $(zone).innerHTML = ids.length ? '' : '<p>Rien pour le moment.</p>';
-    ids.reverse().forEach(id => {
-      const d = data[id];
-      const div = document.createElement('div');
-      div.className = 'item';
-      div.innerHTML = rendu(d) +
-        '<p><span class="badge ' + (d.visible ? 'visible' : 'cache') + '">' + (d.visible ? 'Visible' : 'Caché') + '</span></p>' +
-        '<button class="gris" onclick="basculer(\'' + chemin + '\',\'' + id + '\',' + !!d.visible + ')">' + (d.visible ? 'Cacher' : 'Afficher') + '</button> ' +
-        '<button class="rouge" onclick="supprimer(\'' + chemin + '\',\'' + id + '\')">Supprimer</button>';
-      $(zone).appendChild(div);
-    });
-  });
-}
+window.modifierService=id=>{const d=servicesData[id]||{};serviceEnEdition=id;$('sCategorie').value=d.categorie||'service';$('sTitre').value=d.titre||d.nom||'';$('sPrix').value=d.prix||'';$('sMention').value=d.mention||'';$('sDetails').value=d.details||d.description||'';$('sPhoto').value=d.photo||'';$('sBadge').value=d.badge||'';$('sBouton').value=d.bouton||'';$('sOrdre').value=d.ordre||1;$('sVisible').checked=!!d.visible;$('sAccueil').checked=!!d.accueil;if(d.photo){$('apercuService').src=d.photo;$('apercuService').style.display='block';}$('titreFormService').textContent='Modifier : '+($('sTitre').value);$('addService').textContent='Enregistrer la modification';$('cancelEditService').style.display='inline-block';$('titreFormService').scrollIntoView({behavior:'smooth'});};
+$('addOffre').onclick=()=>{if((!$('oTitre').value.trim()&&!$('oImage').value.trim())||!$('oFin').value)return msg('❌ Mets un titre ou un flyer, et la date de fin.',false);ajouter('site/offres',{titre:$('oTitre').value.trim(),prix:$('oPrix').value.trim(),description:$('oDesc').value.trim(),image:$('oImage').value.trim(),fin:$('oFin').value,visible:$('oVisible').value==='true'},['oTitre','oPrix','oDesc','oImage','oFin']);};
+window.basculer=(chemin,id,visible)=>db.ref(chemin+'/'+id+'/visible').set(!visible);
+window.supprimer=(chemin,id)=>{if(confirm('Supprimer définitivement ?'))db.ref(chemin+'/'+id).remove();};
+function afficher(chemin,zone,rendu,actions){db.ref(chemin).on('value',snap=>{const data=snap.val()||{};if(chemin==='site/services')servicesData=data;const ids=Object.keys(data).sort((a,b)=>((data[a].ordre||99)-(data[b].ordre||99))||((data[b].creeLe||0)-(data[a].creeLe||0)));$(zone).innerHTML=ids.length?'':'<p>Rien pour le moment.</p>';ids.forEach(id=>{const d=data[id],div=document.createElement('div');div.className='item';div.innerHTML=rendu(d)+'<p><span class="badge '+(d.visible?'visible':'cache')+'">'+(d.visible?'Visible':'Caché')+'</span>'+(d.accueil?' <span class="badge visible">Accueil</span>':'')+'</p>'+(actions?actions(id):'')+'<button class="gris" onclick="basculer(\''+chemin+'\',\''+id+'\','+!!d.visible+')">'+(d.visible?'Cacher':'Afficher')+'</button> <button class="rouge" onclick="supprimer(\''+chemin+'\',\''+id+'\')">Supprimer</button>';$(zone).appendChild(div);});});}
 function charger(){
-  afficher('site/realisations', 'listeReal', d =>
-    (d.photo ? '<img src="' + esc(d.photo) + '" alt="">' : '') +
-    '<strong>' + esc(d.titre) + '</strong><br>' + esc(d.lieu) + '<br>' + esc(d.resultat));
-  afficher('site/services', 'listeServices', d =>
-    '<strong>' + esc(d.nom) + '</strong> : ' + esc(d.prix) + '<br>' + esc(d.description));
-  afficher('site/offres', 'listeOffres', d =>
-    (d.image ? '<img src="' + esc(d.image) + '" alt="">' : '') +
-    '<strong>' + esc(d.titre) + '</strong> : ' + esc(d.prix) + '<br>' + esc(d.description) + '<br>Fin : ' + esc(d.fin));
+ afficher('site/realisations','listeReal',d=>(d.photo?'<img src="'+esc(d.photo)+'" alt="">':'')+'<strong>'+esc(d.titre)+'</strong><br>'+esc(d.lieu)+'<br>'+esc(d.resultat));
+ afficher('site/services','listeServices',d=>(d.photo?'<img src="'+esc(d.photo)+'" alt="">':'')+'<strong>'+esc(d.titre||d.nom)+'</strong> ('+esc(d.categorie==='kit'?'Kit':'Service')+', ordre '+esc(d.ordre||'-')+') : '+esc(d.prix)+'<br>'+esc(d.details||d.description).replace(/\n/g,'<br>'),id=>'<button onclick="modifierService(\''+id+'\')">✏️ Modifier</button> ');
+ afficher('site/offres','listeOffres',d=>(d.image?'<img src="'+esc(d.image)+'" alt="">':'')+'<strong>'+esc(d.titre)+'</strong> : '+esc(d.prix)+'<br>'+esc(d.description)+'<br>Fin : '+esc(d.fin));
 }
 </script>
 </body>
