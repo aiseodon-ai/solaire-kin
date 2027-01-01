@@ -29,6 +29,9 @@
         .badge-offre { background:#dc3545; color:white; text-align:center; padding:6px; font-weight:bold; }
         .commander.offre-btn { background:#dc3545; }
         .fin-offre { color:#dc3545; font-weight:bold; }
+        /* CORRECTION : vrais logos partenaires, tous à la même hauteur, jamais déformés */
+        .logos { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:25px 45px; }
+        .logos img { height:48px; max-width:170px; object-fit:contain; }
         footer { text-align: center; padding: 30px 20px; background: #1a1a1a; color: white; margin-top: 30px; line-height: 1.6; }
         footer a { color: #FFD700; text-decoration: none; }
         .wa-float { position:fixed; right:18px; bottom:18px; background:#25D366; color:white; padding:14px 20px; border-radius:50px; text-decoration:none; font-weight:bold; box-shadow:0 4px 14px rgba(0,0,0,.3); z-index:1001; }
@@ -55,7 +58,6 @@
         <div class="section-header">
             <h2>🔥 Offres Spéciales</h2>
             <p>Pour une durée limitée</p>
-            <!-- CORRECTION : expliquer que les kits en promotion sont différents des kits Éco, Basique et Pro -->
             <p>Kits promotionnels, équipements et puissances différents de nos kits Éco, Basique et Pro. Voir le détail sur chaque flyer.</p>
         </div>
         <div class="grid" id="liste-offres"></div>
@@ -79,33 +81,19 @@
         </div>
     </div>
 
-    <!-- SECTION PARTENAIRES - PRO -->
+    <!-- SECTION PARTENAIRES : vrais logos rangés dans le dossier images -->
     <div style="background:white; padding:40px 20px; margin-top:40px; border-top:1px solid #eee; border-bottom:1px solid #eee;">
         <div style="max-width:1100px; margin:0 auto; text-align:center;">
             <h3 style="color:#555; margin:0 0 10px; font-size:1em; letter-spacing:2px; text-transform:uppercase;">Nos Marques Partenaires de Confiance</h3>
             <p style="color:#999; font-size:0.9em; margin:0 0 30px;">Nous n'utilisons que du matériel certifié et garanti</p>
-            <div style="display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:30px 50px;">
-                <div style="text-align:center;">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Victron_Energy_logo.svg/320px-Victron_Energy_logo.svg.png" alt="Victron Energy" style="height:35px; filter:grayscale(100%); opacity:0.7;" onerror="this.style.display='none'">
-                    <div style="font-weight:bold; color:#0056b3; font-size:1.1em;">VICTRON ENERGY</div>
-                </div>
-                <div style="text-align:center;">
-                    <div style="font-weight:bold; color:#000; font-size:1.2em; letter-spacing:1px;">FELICITY<span style="color:#e30613;">SOLAR</span></div>
-                    <div style="font-size:0.7em; color:#666;">Lithium Battery</div>
-                </div>
-                <div style="text-align:center;">
-                    <div style="font-weight:bold; color:#0056b3; border:2px solid #0056b3; padding:3px 10px; border-radius:4px;">C-WORTH</div>
-                    <div style="font-size:0.7em; color:#666;">ENERGY</div>
-                </div>
-                <div style="text-align:center; font-weight:bold; color:#ff6600; font-size:1.2em;">AllTOP</div>
-                <div style="text-align:center; font-weight:bold; color:#222; font-size:1.1em;">GO<span style="background:#FFD700; padding:1px 4px; border-radius:3px;">SHOP</span></div>
-                <div style="text-align:center;">
-                    <div style="font-weight:bold; color:#333; font-size:1.1em;">Kintech</div>
-                </div>
-                <div style="text-align:center;">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Schneider_Electric_2007.svg/320px-Schneider_Electric_2007.svg.png" alt="【entity-Schneider Electric¦canonical_name=Schneider Electric】" style="height:28px; filter:grayscale(100%); opacity:0.7;" onerror="this.style.display='none'">
-                    <div style="font-weight:bold; color:#3DCD58; font-size:1em;">【entity-Schneider Electric¦canonical_name=Schneider Electric】</div>
-                </div>
+            <div class="logos">
+                <img src="images/logo-victron.jpg" alt="Victron Energy">
+                <img src="images/logo-felicity.jpg" alt="Felicity Solar">
+                <img src="images/logo-cworth.jpg" alt="Cworth Energy">
+                <img src="images/logo-alltop.png" alt="ALLTOP">
+                <img src="images/logo-goshop.png" alt="GoShop">
+                <img src="images/logo-kintech.jpg" alt="KinTech engineering">
+                <img src="images/logo-schneider.webp" alt="【entity-Schneider Electric¦canonical_name=Schneider Electric】">
             </div>
             <p style="margin-top:30px; font-size:0.85em; color:#777; font-style:italic;">* Nous installons du matériel de marques reconnues, garantie fabricant respectée</p>
         </div>
@@ -115,7 +103,8 @@
         <p>⚡ <strong>MWANGAZA POWER</strong> ⚡</p>
         <p><a href="https://mwangazapower.com">www.mwangazapower.com</a></p>
         <p>📧 contact@mwangazapower.com | 📱 +243 816 640 963</p>
-        <p>© 2026 - RDC</p>
+        <!-- CORRECTION : année 2027 -->
+        <p>© 2027 - RDC</p>
         <p style="font-size:0.85em;"><a href="https://digital.mwangazapower.com">Mwangaza Digital, nos services numériques</a></p>
     </footer>
 
