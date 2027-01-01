@@ -59,16 +59,14 @@
     <div class="container">
         <div class="section-header"><h2>⚡Nos Services</h2><p>Nos 3 services les plus demandés</p></div>
         <div class="grid">
-            <div class="card"><img src="https://i.imgur.com/ra53UiY.jpeg" alt="Kit solaire maison installé en RDC"><div class="card-body"><h3>Kit Solaire Maison</h3><p>TV + 4 Ampoules + Charge téléphone</p><p class="prix">À partir de 650 $</p></div><a href="services.html" class="commander">Voir les détails</a></div>
-            <div class="card"><img src="https://i.imgur.com/83EcRk5.jpeg" alt="Installation électrique maison et bureau"><div class="card-body"><h3>Installation Électrique</h3><p>Maison, Bureau, Boutique. Normes</p><p class="prix">Sur Devis</p></div><a href="services.html" class="commander">Voir les détails</a></div>
-            <div class="card"><img src="https://i.imgur.com/oaNFH9n.jpeg" alt="Entretien et nettoyage de panneaux solaires"><div class="card-body"><h3>Entretien Panneau</h3><p>Pour maintenir la performance</p><p class="prix">À partir de 25 $</p></div><a href="services.html" class="commander">Voir les détails</a></div>
+            <div class="card"><img src="images/service-kit.jpeg" alt="Kit solaire maison installé en RDC"><div class="card-body"><h3>Kit Solaire Maison</h3><p>TV + 4 Ampoules + Charge téléphone</p><p class="prix">À partir de 650 $</p></div><a href="services.html" class="commander">Voir les détails</a></div>
+            <div class="card"><img src="images/service-electrique.jpeg" alt="Installation électrique maison et bureau"><div class="card-body"><h3>Installation Électrique</h3><p>Maison, Bureau, Boutique. Normes</p><p class="prix">Sur Devis</p></div><a href="services.html" class="commander">Voir les détails</a></div>
+            <div class="card"><img src="images/service-entretien.jpeg" alt="Entretien et nettoyage de panneaux solaires"><div class="card-body"><h3>Entretien Panneau</h3><p>Pour maintenir la performance</p><p class="prix">À partir de 25 $</p></div><a href="services.html" class="commander">Voir les détails</a></div>
         </div>
     </div>
 
     <div class="container">
         <div class="section-header"><h2>⚡ Nos Réalisations</h2><p>Aperçu de nos chantiers</p></div>
-        <!-- Rempli automatiquement par les 3 derniers chantiers de l'admin.
-             Les 3 cartes ci-dessous sont le secours si le cahier est vide. -->
         <div class="grid" id="apercu-realisations">
             <div class="card"><img src="https://i.imgur.com/oAT7Ug7.jpeg" alt="Installation solaire 11KVA à Ngiringiri"><div class="card-body"><h3>Installation 11KVA - Ngiringiri</h3></div><a href="realisations.html" class="commander">Voir toutes nos réalisations</a></div>
             <div class="card"><img src="https://i.imgur.com/ASt8Xl3.jpeg" alt="Tableau électrique neuf à Limete"><div class="card-body"><h3>Tableau Électrique - Limete</h3></div><a href="realisations.html" class="commander">Voir toutes nos réalisations</a></div>
@@ -124,7 +122,6 @@
     </div>
 
     <script>
-    // Outils communs aux offres et à l'aperçu réalisations
     const esc = t => String(t || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const lienDirect = u => {
         const m = String(u || '').trim().match(/^https?:\/\/(?:www\.)?imgur\.com\/([A-Za-z0-9]+)\/?$/);
@@ -135,8 +132,7 @@
         document.getElementById('visionneuse').style.display = 'block';
     };
 
-    // 1) Offres spéciales : visible ET date de fin non dépassée.
-    //    Texte, flyer, ou les deux.
+    // Offres spéciales : visible ET date de fin non dépassée
     (async function () {
         try {
             const r = await fetch('https://mwangaza-power-default-rtdb.firebaseio.com/site/offres.json');
@@ -169,9 +165,7 @@
         } catch (e) { }
     })();
 
-    // 2) Aperçu réalisations : les 3 derniers chantiers visibles
-    //    avec photo, ajoutés depuis l'admin, les plus récents d'abord.
-    //    Si le cahier est vide, les cartes de secours restent affichées.
+    // Aperçu réalisations : 3 derniers chantiers visibles avec photo
     (async function () {
         try {
             const r = await fetch('https://mwangaza-power-default-rtdb.firebaseio.com/site/realisations.json');
