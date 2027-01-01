@@ -29,7 +29,6 @@
         .badge-offre { background:#dc3545; color:white; text-align:center; padding:6px; font-weight:bold; }
         .commander.offre-btn { background:#dc3545; }
         .fin-offre { color:#dc3545; font-weight:bold; }
-        /* CORRECTION : vrais logos partenaires, tous à la même hauteur, jamais déformés */
         .logos { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:25px 45px; }
         .logos img { height:48px; max-width:170px; object-fit:contain; }
         footer { text-align: center; padding: 30px 20px; background: #1a1a1a; color: white; margin-top: 30px; line-height: 1.6; }
@@ -53,7 +52,6 @@
         <a href="contact.html">Devis</a>
     </nav>
 
-    <!-- Offres spéciales depuis l'admin : invisible si aucune offre visible et non expirée -->
     <div class="container" id="section-offres" style="display:none;">
         <div class="section-header">
             <h2>🔥 Offres Spéciales</h2>
@@ -81,7 +79,7 @@
         </div>
     </div>
 
-    <!-- SECTION PARTENAIRES : vrais logos rangés dans le dossier images -->
+    <!-- SECTION PARTENAIRES : vrais logos, Cworth et KinTech agrandis car leurs fichiers ont beaucoup de blanc autour -->
     <div style="background:white; padding:40px 20px; margin-top:40px; border-top:1px solid #eee; border-bottom:1px solid #eee;">
         <div style="max-width:1100px; margin:0 auto; text-align:center;">
             <h3 style="color:#555; margin:0 0 10px; font-size:1em; letter-spacing:2px; text-transform:uppercase;">Nos Marques Partenaires de Confiance</h3>
@@ -89,11 +87,11 @@
             <div class="logos">
                 <img src="images/logo-victron.jpg" alt="Victron Energy">
                 <img src="images/logo-felicity.jpg" alt="Felicity Solar">
-                <img src="images/logo-cworth.jpg" alt="Cworth Energy">
+                <img src="images/logo-cworth.jpg" alt="Cworth Energy" style="height:105px; max-width:230px;">
                 <img src="images/logo-alltop.png" alt="ALLTOP">
                 <img src="images/logo-goshop.png" alt="GoShop">
-                <img src="images/logo-kintech.jpg" alt="KinTech engineering">
-                <img src="images/logo-schneider.webp" alt="【entity-Schneider Electric¦canonical_name=Schneider Electric】">
+                <img src="images/logo-kintech.jpg" alt="KinTech engineering" style="height:95px; max-width:230px;">
+                <img src="images/logo-schneider.webp" alt=" 【entity-Schneider Electric¦canonical_name=Schneider Electric】">
             </div>
             <p style="margin-top:30px; font-size:0.85em; color:#777; font-style:italic;">* Nous installons du matériel de marques reconnues, garantie fabricant respectée</p>
         </div>
@@ -103,7 +101,6 @@
         <p>⚡ <strong>MWANGAZA POWER</strong> ⚡</p>
         <p><a href="https://mwangazapower.com">www.mwangazapower.com</a></p>
         <p>📧 contact@mwangazapower.com | 📱 +243 816 640 963</p>
-        <!-- CORRECTION : année 2027 -->
         <p>© 2027 - RDC</p>
         <p style="font-size:0.85em;"><a href="https://digital.mwangazapower.com">Mwangaza Digital, nos services numériques</a></p>
     </footer>
@@ -126,7 +123,6 @@
         document.getElementById('visionneuse').style.display = 'block';
     };
 
-    // Offres spéciales : visible ET date de fin non dépassée
     (async function () {
         try {
             const r = await fetch('https://mwangaza-power-default-rtdb.firebaseio.com/site/offres.json');
@@ -159,7 +155,6 @@
         } catch (e) { }
     })();
 
-    // Aperçu réalisations : 3 derniers chantiers visibles avec photo
     (async function () {
         try {
             const r = await fetch('https://mwangaza-power-default-rtdb.firebaseio.com/site/realisations.json');
