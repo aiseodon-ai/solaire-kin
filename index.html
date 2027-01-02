@@ -37,6 +37,11 @@ footer a{color:#FFD700;text-decoration:none}
 #visionneuse{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:2000;overflow:auto;text-align:center;padding:20px 10px}
 #visionneuse img{max-width:100%;height:auto}
 #visionneuse .fermer{position:fixed;top:14px;right:18px;color:white;font-size:2em;font-weight:bold;cursor:pointer;background:rgba(0,0,0,.5);border-radius:50%;width:48px;height:48px;line-height:48px}
+/* Avis clients : seul ajout de style */
+.etoiles{color:#e6a817;font-size:1.3em;letter-spacing:3px}
+.avis-commentaire{font-style:italic}
+.avis-nom{font-weight:bold;color:#0056b3}
+.avis-service{color:#777;font-size:.9em}
 </style>
 </head>
 <body>
@@ -66,12 +71,18 @@ footer a{color:#FFD700;text-decoration:none}
 </div>
 </div>
 
+<!-- AVIS CLIENTS : invisible tant qu'aucun avis visible n'existe dans l'admin -->
+<div class="container" id="section-avis" style="display:none;">
+<div class="section-header"><h2>⭐ Avis de nos clients</h2><p>Ce que disent les clients après leur installation</p></div>
+<div class="grid" id="liste-avis"></div>
+</div>
+
 <div style="background:white;padding:40px 20px;margin-top:40px;border-top:1px solid #eee;border-bottom:1px solid #eee;">
 <div style="max-width:1100px;margin:0 auto;text-align:center;">
 <h3 style="color:#555;margin:0 0 10px;font-size:1em;letter-spacing:2px;text-transform:uppercase;">Nos Marques Partenaires de Confiance</h3>
 <p style="color:#999;font-size:.9em;margin:0 0 30px;">Nous n'utilisons que du matériel certifié et garanti</p>
 <div class="logos">
-<img src="images/logo-victron.jpg" alt="Victron Energy"><img src="images/logo-felicity.jpg" alt="Felicity Solar"><img src="images/logo-cworth.jpg" alt="Cworth Energy" style="height:105px;max-width:230px;"><img src="images/logo-alltop.png" alt="ALLTOP"><img src="images/logo-goshop.png" alt="GoShop"><img src="images/logo-kintech.jpg" alt="KinTech engineering" style="height:95px;max-width:230px;"><img src="images/logo-schneider.webp" alt=" 【entity-Schneider Electric¦canonical_name=Schneider Electric】">
+<img src="images/logo-victron.jpg" alt="Victron Energy"><img src="images/logo-felicity.jpg" alt="Felicity Solar"><img src="images/logo-cworth.jpg" alt="Cworth Energy" style="height:105px;max-width:230px;"><img src="images/logo-alltop.png" alt="ALLTOP"><img src="images/logo-goshop.png" alt="GoShop"><img src="images/logo-kintech.jpg" alt="KinTech engineering" style="height:95px;max-width:230px;"><img src="images/logo-schneider.webp" alt="Schneider Electric">
 </div>
 <p style="margin-top:30px;font-size:.85em;color:#777;font-style:italic;">* Nous installons du matériel de marques reconnues, garantie fabricant respectée</p>
 </div></div>
@@ -143,6 +154,27 @@ window.voirFlyer=src=>{document.getElementById('visionneuse-img').src=src;docume
    const titre=esc(d.titre)+(d.lieu?' - '+esc(d.lieu):'');
    return '<div class="card"><img src="'+esc(lienDirect(d.photo))+'" alt="'+titre+'"><div class="card-body"><h3>'+titre+'</h3></div><a href="realisations.html" class="commander">Voir toutes nos réalisations</a></div>';
   }).join('');
+ }catch(e){}
+})();
+
+// Avis clients : seuls les avis visibles dans l'admin. Si aucun, la section reste invisible.
+(async function(){
+ try{
+  const r=await fetch('https://mwangaza-power-default-rtdb.firebaseio.com/site/avis.json');
+  if(!r.ok)return;
+  const data=await r.json();if(!data)return;
+  const items=Object.values(data).filter(d=>d&&d.visible&&d.nom&&d.commentaire).sort((a,b)=>((a.ordre||99)-(b.ordre||99))||((a.creeLe||0)-(b.creeLe||0)));
+  if(!items.length)return;
+  document.getElementById('liste-avis').innerHTML=items.map(d=>{
+   const n=Math.min(5,Math.max(1,Number(d.etoiles)||5));
+   return '<div class="card"><div class="card-body">'+
+   '<p class="etoiles">'+'★'.repeat(n)+'☆'.repeat(5-n)+'</p>'+
+   '<p class="avis-commentaire">« '+esc(d.commentaire)+' »</p>'+
+   '<p class="avis-nom">'+esc(d.nom)+(d.quartier?' - '+esc(d.quartier):'')+'</p>'+
+   (d.service?'<p class="avis-service">'+esc(d.service)+'</p>':'')+
+   '</div></div>';
+  }).join('');
+  document.getElementById('section-avis').style.display='block';
  }catch(e){}
 })();
 </script>
