@@ -1,43 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mwangaza Power - Installation Solaire RDC</title>
-    <meta name="description" content="Mwangaza Power, installation solaire et électrique partout en RDC. 10 ans d'expérience, plus de 80 installations. Kits solaires maison, entretien de panneaux dès 25 $, devis gratuit.">
-    <style>
-        body { font-family: Arial, sans-serif; margin: 0; background: #f4f4f4; }
-        header { background: linear-gradient(135deg, #0056b3, #FFD700); color: white; padding: 30px 20px; text-align: center; }
-        header h1 { margin: 0; font-size: 2em; }
-        nav { background:#1a1a1a; padding:15px; text-align:center; position:sticky; top:0; z-index:1000; box-shadow:0 2px 5px rgba(0,0,0,0.3); }
-        nav a { color:white; margin:0 12px; text-decoration:none; font-weight:bold; font-size:0.95em; }
-        nav a.active, nav a:hover { color:#FFD700; }
-        .container { max-width: 1000px; margin: 0 auto; padding: 40px 20px; }
-        .section-header { border-left: 5px solid #FFD700; padding-left: 15px; margin-bottom: 25px; }
-        .section-header h2 { margin: 0; color: #0056b3; font-size: 1.8em; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
-        #liste-offres { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
-        .card { background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 8px rgba(0,0,0,0.1); transition: transform 0.2s; display: flex; flex-direction: column; }
-        .card:hover { transform: translateY(-5px); }
-        .card img { width: 100%; height: 200px; object-fit: cover; }
-        .card img.flyer { height: auto; object-fit: contain; display: block; cursor: zoom-in; }
-        .card-body { padding: 15px; flex-grow: 1; }
-        .card-body p { color:#333; line-height:1.6; }
-        .prix { font-size: 1.3em; color: #0056b3; font-weight: bold; }
-        .commander { display: block; background: #0056b3; color: white; text-align: center; padding: 12px; text-decoration: none; border-radius: 0 0 10px 10px; margin-top: auto; font-weight: bold; }
-        .card.offre { border: 2px solid #dc3545; }
-        .badge-offre { background:#dc3545; color:white; text-align:center; padding:6px; font-weight:bold; }
-        .commander.offre-btn { background:#dc3545; }
-        .fin-offre { color:#dc3545; font-weight:bold; }
-        .logos { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:25px 45px; }
-        .logos img { height:48px; max-width:170px; object-fit:contain; }
-        footer { text-align: center; padding: 30px 20px; background: #1a1a1a; color: white; margin-top: 30px; line-height: 1.6; }
-        footer a { color: #FFD700; text-decoration: none; }
-        .wa-float { position:fixed; right:18px; bottom:18px; background:#25D366; color:white; padding:14px 20px; border-radius:50px; text-decoration:none; font-weight:bold; box-shadow:0 4px 14px rgba(0,0,0,.3); z-index:1001; }
-        #visionneuse { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.92); z-index:2000; overflow:auto; text-align:center; padding:20px 10px; }
-        #visionneuse img { max-width:100%; height:auto; }
-        #visionneuse .fermer { position:fixed; top:14px; right:18px; color:white; font-size:2em; font-weight:bold; cursor:pointer; background:rgba(0,0,0,0.5); border-radius:50%; width:48px; height:48px; line-height:48px; }
-    </style>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mwangaza Power - Installation Solaire RDC</title>
@@ -77,41 +40,14 @@ footer a{color:#FFD700;text-decoration:none}
 </style>
 </head>
 <body>
-    <header>
-        <h1>⚡MWANGAZA POWER⚡</h1>
-        <p>Installation Solaire et Électrique - Partout en RDC</p>
-    </header>
-    <nav>
-        <a href="index.html" class="active">Accueil</a>
-        <a href="services.html">Services &amp; Prix</a>
-        <a href="realisations.html">Réalisations</a>
-        <a href="qui-sommes-nous.html">Qui sommes-nous</a>
-        <a href="contact.html">Devis</a>
-    </nav>
 <header><h1>⚡MWANGAZA POWER⚡</h1><p>Installation Solaire et Électrique - Partout en RDC</p></header>
 <nav><a href="index.html" class="active">Accueil</a><a href="services.html">Services &amp; Prix</a><a href="realisations.html">Réalisations</a><a href="qui-sommes-nous.html">Qui sommes-nous</a><a href="contact.html">Devis</a></nav>
 
-    <div class="container" id="section-offres" style="display:none;">
-        <div class="section-header">
-            <h2>🔥 Offres Spéciales</h2>
-            <p>Pour une durée limitée</p>
-            <p>Kits promotionnels, équipements et puissances différents de nos kits Éco, Basique et Pro. Voir le détail sur chaque flyer.</p>
-        </div>
-        <div class="grid" id="liste-offres"></div>
-    </div>
 <div class="container" id="section-offres" style="display:none;">
 <div class="section-header"><h2>🔥 Offres Spéciales</h2><p>Pour une durée limitée</p><p>Kits promotionnels, équipements et puissances différents de nos kits Éco, Basique et Pro. Voir le détail sur chaque flyer.</p></div>
 <div class="grid" id="liste-offres"></div>
 </div>
 
-    <div class="container">
-        <div class="section-header"><h2>⚡Nos Services</h2><p>Nos 3 services les plus demandés</p></div>
-        <div class="grid">
-            <div class="card"><img src="images/service-kit.jpeg" alt="Kit solaire maison installé en RDC"><div class="card-body"><h3>Kit Solaire Maison</h3><p>TV + 4 Ampoules + Charge téléphone</p><p class="prix">À partir de 650 $</p></div><a href="services.html" class="commander">Voir les détails</a></div>
-            <div class="card"><img src="images/service-electrique.jpeg" alt="Installation électrique maison et bureau"><div class="card-body"><h3>Installation Électrique</h3><p>Maison, Bureau, Boutique. Normes</p><p class="prix">Sur Devis</p></div><a href="services.html" class="commander">Voir les détails</a></div>
-            <div class="card"><img src="images/service-entretien.jpeg" alt="Entretien et nettoyage de panneaux solaires"><div class="card-body"><h3>Entretien Panneau</h3><p>Pour maintenir la performance</p><p class="prix">À partir de 25 $</p></div><a href="services.html" class="commander">Voir les détails</a></div>
-        </div>
-    </div>
 <div class="container">
 <div class="section-header"><h2>⚡Nos Services</h2><p>Nos services les plus demandés</p></div>
 <div class="grid" id="grille-accueil-services">
@@ -121,14 +57,6 @@ footer a{color:#FFD700;text-decoration:none}
 </div>
 </div>
 
-    <div class="container">
-        <div class="section-header"><h2>⚡ Nos Réalisations</h2><p>Aperçu de nos chantiers</p></div>
-        <div class="grid" id="apercu-realisations">
-            <div class="card"><img src="https://i.imgur.com/oAT7Ug7.jpeg" alt="Installation solaire 11KVA à Ngiringiri"><div class="card-body"><h3>Installation 11KVA - Ngiringiri</h3></div><a href="realisations.html" class="commander">Voir toutes nos réalisations</a></div>
-            <div class="card"><img src="https://i.imgur.com/ASt8Xl3.jpeg" alt="Tableau électrique neuf à Limete"><div class="card-body"><h3>Tableau Électrique - Limete</h3></div><a href="realisations.html" class="commander">Voir toutes nos réalisations</a></div>
-            <div class="card"><img src="https://i.imgur.com/TgaGqxX.jpeg" alt="Boîte de nuit en solaire"><div class="card-body"><h3>Boite de nuit solaire - Kinshasa</h3></div><a href="realisations.html" class="commander">Voir toutes nos réalisations</a></div>
-        </div>
-    </div>
 <div class="container">
 <div class="section-header"><h2>⚡ Nos Réalisations</h2><p>Aperçu de nos chantiers</p></div>
 <div class="grid" id="apercu-realisations">
@@ -138,23 +66,6 @@ footer a{color:#FFD700;text-decoration:none}
 </div>
 </div>
 
-    <!-- SECTION PARTENAIRES : vrais logos, Cworth et KinTech agrandis car leurs fichiers ont beaucoup de blanc autour -->
-    <div style="background:white; padding:40px 20px; margin-top:40px; border-top:1px solid #eee; border-bottom:1px solid #eee;">
-        <div style="max-width:1100px; margin:0 auto; text-align:center;">
-            <h3 style="color:#555; margin:0 0 10px; font-size:1em; letter-spacing:2px; text-transform:uppercase;">Nos Marques Partenaires de Confiance</h3>
-            <p style="color:#999; font-size:0.9em; margin:0 0 30px;">Nous n'utilisons que du matériel certifié et garanti</p>
-            <div class="logos">
-                <img src="images/logo-victron.jpg" alt="Victron Energy">
-                <img src="images/logo-felicity.jpg" alt="Felicity Solar">
-                <img src="images/logo-cworth.jpg" alt="Cworth Energy" style="height:105px; max-width:230px;">
-                <img src="images/logo-alltop.png" alt="ALLTOP">
-                <img src="images/logo-goshop.png" alt="GoShop">
-                <img src="images/logo-kintech.jpg" alt="KinTech engineering" style="height:95px; max-width:230px;">
-                <img src="images/logo-schneider.webp" alt=" 【entity-Schneider Electric¦canonical_name=Schneider Electric】">
-            </div>
-            <p style="margin-top:30px; font-size:0.85em; color:#777; font-style:italic;">* Nous installons du matériel de marques reconnues, garantie fabricant respectée</p>
-        </div>
-    </div>
 <div style="background:white;padding:40px 20px;margin-top:40px;border-top:1px solid #eee;border-bottom:1px solid #eee;">
 <div style="max-width:1100px;margin:0 auto;text-align:center;">
 <h3 style="color:#555;margin:0 0 10px;font-size:1em;letter-spacing:2px;text-transform:uppercase;">Nos Marques Partenaires de Confiance</h3>
@@ -165,27 +76,15 @@ footer a{color:#FFD700;text-decoration:none}
 <p style="margin-top:30px;font-size:.85em;color:#777;font-style:italic;">* Nous installons du matériel de marques reconnues, garantie fabricant respectée</p>
 </div></div>
 
-    <footer>
-        <p>⚡ <strong>MWANGAZA POWER</strong> ⚡</p>
-        <p><a href="https://mwangazapower.com">www.mwangazapower.com</a></p>
-        <p>📧 contact@mwangazapower.com | 📱 +243 816 640 963</p>
-        <p>© 2027 - RDC</p>
-        <p style="font-size:0.85em;"><a href="https://digital.mwangazapower.com">Mwangaza Digital, nos services numériques</a></p>
-    </footer>
 <footer><p>⚡ <strong>MWANGAZA POWER</strong> ⚡</p><p><a href="https://mwangazapower.com">www.mwangazapower.com</a></p><p>📧 contact@mwangazapower.com | 📱 +243 816 640 963</p><p>© 2027 - RDC</p><p style="font-size:.85em;"><a href="https://digital.mwangazapower.com">Mwangaza Digital, nos services numériques</a></p></footer>
 <a class="wa-float" href="https://wa.me/243816640963?text=Bonjour%20Mwangaza%20Power%2C%20je%20veux%20un%20devis">💬 WhatsApp</a>
 <div id="visionneuse" onclick="this.style.display='none'"><span class="fermer">✕</span><img id="visionneuse-img" src="" alt="Offre spéciale Mwangaza Power"></div>
 
-    <a class="wa-float" href="https://wa.me/243816640963?text=Bonjour%20Mwangaza%20Power%2C%20je%20veux%20un%20devis">💬 WhatsApp</a>
 <script>
 const esc=t=>String(t||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const lienDirect=u=>{const m=String(u||'').trim().match(/^https?:\/\/(?:www\.)?imgur\.com\/([A-Za-z0-9]+)\/?$/);return m?'https://i.imgur.com/'+m[1]+'.jpeg':String(u||'').trim();};
 window.voirFlyer=src=>{document.getElementById('visionneuse-img').src=src;document.getElementById('visionneuse').style.display='block';};
 
-    <div id="visionneuse" onclick="this.style.display='none'">
-        <span class="fermer">✕</span>
-        <img id="visionneuse-img" src="" alt="Offre spéciale Mwangaza Power">
-    </div>
 // Vitrine accueil : seuls les kits/services visibles avec la case "accueil" cochée dans l'admin.
 // Si aucun n'est coché, les 3 cartes de secours ci-dessus restent affichées.
 (async function(){
@@ -206,16 +105,6 @@ window.voirFlyer=src=>{document.getElementById('visionneuse-img').src=src;docume
  }catch(e){}
 })();
 
-    <script>
-    const esc = t => String(t || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    const lienDirect = u => {
-        const m = String(u || '').trim().match(/^https?:\/\/(?:www\.)?imgur\.com\/([A-Za-z0-9]+)\/?$/);
-        return m ? 'https://i.imgur.com/' + m[1] + '.jpeg' : String(u || '').trim();
-    };
-    window.voirFlyer = src => {
-        document.getElementById('visionneuse-img').src = src;
-        document.getElementById('visionneuse').style.display = 'block';
-    };
 (async function(){
  try{
   const r=await fetch('https://mwangaza-power-default-rtdb.firebaseio.com/site/offres.json');
@@ -243,59 +132,6 @@ window.voirFlyer=src=>{document.getElementById('visionneuse-img').src=src;docume
  }catch(e){}
 })();
 
-    (async function () {
-        try {
-            const r = await fetch('https://mwangaza-power-default-rtdb.firebaseio.com/site/offres.json');
-            if (!r.ok) return;
-            const data = await r.json();
-            if (!data) return;
-            const aujourdhui = new Date();
-            aujourdhui.setHours(0, 0, 0, 0);
-            const items = Object.values(data)
-                .filter(d => d && d.visible && d.fin && new Date(d.fin + 'T23:59:59') >= aujourdhui)
-                .sort((a, b) => (b.creeLe || 0) - (a.creeLe || 0));
-            if (!items.length) return;
-            document.getElementById('liste-offres').innerHTML = items.map(d => {
-                const nomOffre = d.titre ? 'l\'offre spéciale ' + d.titre : 'votre offre spéciale';
-                const texte = encodeURIComponent("Bonjour Mwangaza Power, je suis intéressé par " + nomOffre + (d.prix ? ' (' + d.prix + ')' : ''));
-                const finLisible = new Date(d.fin + 'T12:00:00').toLocaleDateString('fr-FR', { day:'numeric', month:'long', year:'numeric' });
-                const image = lienDirect(d.image);
-                let html = '<div class="card offre">';
-                html += '<div class="badge-offre">🔥 OFFRE SPÉCIALE</div>';
-                if (image) html += '<img class="flyer" src="' + esc(image) + '" alt="' + esc(d.titre || 'Offre spéciale Mwangaza Power') + '" onclick="voirFlyer(this.src)">';
-                html += '<div class="card-body">';
-                if (d.titre) html += '<h3>' + esc(d.titre) + '</h3>';
-                if (d.description) html += '<p>' + esc(d.description) + '</p>';
-                if (d.prix) html += '<p class="prix">' + esc(d.prix) + '</p>';
-                html += '<p class="fin-offre">Jusqu\'au ' + finLisible + '</p></div>';
-                html += '<a class="commander offre-btn" href="https://wa.me/243816640963?text=' + texte + '">J\'en profite</a></div>';
-                return html;
-            }).join('');
-            document.getElementById('section-offres').style.display = 'block';
-        } catch (e) { }
-    })();
-
-    (async function () {
-        try {
-            const r = await fetch('https://mwangaza-power-default-rtdb.firebaseio.com/site/realisations.json');
-            if (!r.ok) return;
-            const data = await r.json();
-            if (!data) return;
-            const items = Object.values(data)
-                .filter(d => d && d.visible && d.photo)
-                .sort((a, b) => (b.creeLe || 0) - (a.creeLe || 0))
-                .slice(0, 3);
-            if (!items.length) return;
-            document.getElementById('apercu-realisations').innerHTML = items.map(d => {
-                const titre = esc(d.titre) + (d.lieu ? ' - ' + esc(d.lieu) : '');
-                return '<div class="card">' +
-                    '<img src="' + esc(lienDirect(d.photo)) + '" alt="' + titre + '">' +
-                    '<div class="card-body"><h3>' + titre + '</h3></div>' +
-                    '<a href="realisations.html" class="commander">Voir toutes nos réalisations</a></div>';
-            }).join('');
-        } catch (e) { }
-    })();
-    </script>
 (async function(){
  try{
   const r=await fetch('https://mwangaza-power-default-rtdb.firebaseio.com/site/realisations.json');
