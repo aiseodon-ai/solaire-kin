@@ -27,6 +27,7 @@ button.photo{background:#0056b3;color:#fff;width:100%;margin-bottom:12px}
 label{font-weight:bold;color:#0056b3;display:block;margin-bottom:6px}
 .case{display:flex;gap:10px;align-items:center;font-weight:bold;color:#0056b3;margin-bottom:12px}
 .case input{width:auto;margin:0}
+.etoiles{color:#e6a817;font-size:1.2em;letter-spacing:2px}
 </style>
 </head>
 <body>
@@ -58,7 +59,6 @@ label{font-weight:bold;color:#0056b3;display:block;margin-bottom:6px}
 <div id="listeReal" style="margin-top:20px"></div>
 </div>
 
-<!-- MODULE SERVICES UNIFIÉ : kits + services, source unique pour services.html et l'accueil -->
 <div class="card">
 <h2 id="titreFormService">Ajouter un kit ou un service</h2>
 <label>1. Catégorie</label>
@@ -89,6 +89,27 @@ label{font-weight:bold;color:#0056b3;display:block;margin-bottom:6px}
 <div id="listeServices" style="margin-top:20px"></div>
 </div>
 
+<!-- MODULE AVIS CLIENTS : uniquement de vrais avis, publiés par le patron dans l'admin -->
+<div class="card">
+<h2 id="titreFormAvis">Ajouter un avis client</h2>
+<label>1. Nom du client</label>
+<input id="aNom" placeholder="Ex: Maman Sarah, Mr Kabongo">
+<label>2. Quartier / ville</label>
+<input id="aQuartier" placeholder="Ex: Lemba, Kinshasa">
+<label>3. Étoiles</label>
+<select id="aEtoiles"><option value="5">★★★★★ 5 étoiles</option><option value="4">★★★★☆ 4 étoiles</option><option value="3">★★★☆☆ 3 étoiles</option><option value="2">★★☆☆☆ 2 étoiles</option><option value="1">★☆☆☆☆ 1 étoile</option></select>
+<label>4. Commentaire du client</label>
+<textarea id="aCommentaire" rows="3" placeholder="Ce que le client a dit, avec ses mots"></textarea>
+<label>5. Service concerné (peut rester vide)</label>
+<input id="aService" placeholder="Ex: Kit Basique, Entretien Panneau">
+<label>6. Ordre d'affichage (1 = en premier)</label>
+<input id="aOrdre" type="number" min="1" value="1">
+<label class="case"><input type="checkbox" id="aVisible" checked> 7. Visible sur le site</label>
+<button id="addAvis">Ajouter l'avis</button>
+<button class="gris" id="cancelEditAvis" style="display:none">Annuler la modification</button>
+<div id="listeAvis" style="margin-top:20px"></div>
+</div>
+
 <div class="card">
 <h2>Ajouter une offre spéciale</h2>
 <input id="oTitre" placeholder="Titre de l'offre (ex: Kit Eco en promotion)">
@@ -114,7 +135,7 @@ const firebaseConfig={apiKey:"AIzaSyAQL_BaBkXha_enX3w82Tts7WWdzNpBorA",authDomai
 firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth(),db=firebase.database(),$=id=>document.getElementById(id);
 const esc=t=>String(t||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let servicesData={},serviceEnEdition=null;
+let servicesData={},serviceEnEdition=null,avisData={},avisEnEdition=null;
 function msg(texte,ok){const m=$('message');m.style.display='block';m.style.background=ok?'#d4edda':'#f8d7da';m.style.color=ok?'#155724':'#721c24';m.textContent=texte;setTimeout(()=>m.style.display='none',6000);window.scrollTo({top:0,behavior:'smooth'});}
 async function envoyerPhoto(fichier,champLien,apercu,bouton){const t=bouton.textContent;bouton.textContent='⏳ Envoi de la photo...';bouton.disabled=true;try{const p=new FormData();p.append('file',fichier);p.append('upload_preset','mwangaza_admin');const r=await fetch('https://api.cloudinary.com/v1_1/py6z7ntg/image/upload',{method:'POST',body:p});const rep=await r.json();if(!r.ok||!rep.secure_url)throw new Error(rep.error?rep.error.message:'envoi refusé');$(champLien).value=rep.secure_url;const img=$(apercu);img.src=rep.secure_url;img.style.display='block';msg('✅ Photo envoyée, lien rempli automatiquement.',true);}catch(e){msg('❌ Envoi échoué : '+e.message,false);}bouton.textContent=t;bouton.disabled=false;}
 function brancher(b,f,c,a){$(b).onclick=()=>$(f).click();$(f).onchange=()=>{const fichier=$(f).files[0];if(fichier)envoyerPhoto(fichier,c,a,$(b));$(f).value='';};}
@@ -138,13 +159,26 @@ $('addService').onclick=async()=>{
  }catch(e){msg('❌ Erreur : '+e.message,false);}
 };
 window.modifierService=id=>{const d=servicesData[id]||{};serviceEnEdition=id;$('sCategorie').value=d.categorie||'service';$('sTitre').value=d.titre||d.nom||'';$('sPrix').value=d.prix||'';$('sMention').value=d.mention||'';$('sDetails').value=d.details||d.description||'';$('sPhoto').value=d.photo||'';$('sBadge').value=d.badge||'';$('sBouton').value=d.bouton||'';$('sOrdre').value=d.ordre||1;$('sVisible').checked=!!d.visible;$('sAccueil').checked=!!d.accueil;if(d.photo){$('apercuService').src=d.photo;$('apercuService').style.display='block';}$('titreFormService').textContent='Modifier : '+($('sTitre').value);$('addService').textContent='Enregistrer la modification';$('cancelEditService').style.display='inline-block';$('titreFormService').scrollIntoView({behavior:'smooth'});};
+function viderFormAvis(){['aNom','aQuartier','aCommentaire','aService'].forEach(id=>$(id).value='');$('aEtoiles').value='5';$('aOrdre').value=1;$('aVisible').checked=true;avisEnEdition=null;$('titreFormAvis').textContent='Ajouter un avis client';$('addAvis').textContent='Ajouter l\'avis';$('cancelEditAvis').style.display='none';}
+$('cancelEditAvis').onclick=viderFormAvis;
+$('addAvis').onclick=async()=>{
+ if(!$('aNom').value.trim()||!$('aCommentaire').value.trim())return msg('❌ Écris au moins le nom du client et son commentaire.',false);
+ const donnees={nom:$('aNom').value.trim(),quartier:$('aQuartier').value.trim(),etoiles:Number($('aEtoiles').value)||5,commentaire:$('aCommentaire').value.trim(),service:$('aService').value.trim(),ordre:Number($('aOrdre').value)||99,visible:$('aVisible').checked};
+ try{
+  if(avisEnEdition){await db.ref('site/avis/'+avisEnEdition).update(donnees);msg('✅ Modification enregistrée.',true);}
+  else{await db.ref('site/avis').push({...donnees,creeLe:Date.now()});msg('✅ Avis enregistré dans la base.',true);}
+  viderFormAvis();
+ }catch(e){msg('❌ Erreur : '+e.message,false);}
+};
+window.modifierAvis=id=>{const d=avisData[id]||{};avisEnEdition=id;$('aNom').value=d.nom||'';$('aQuartier').value=d.quartier||'';$('aEtoiles').value=String(d.etoiles||5);$('aCommentaire').value=d.commentaire||'';$('aService').value=d.service||'';$('aOrdre').value=d.ordre||1;$('aVisible').checked=!!d.visible;$('titreFormAvis').textContent='Modifier l\'avis de : '+($('aNom').value);$('addAvis').textContent='Enregistrer la modification';$('cancelEditAvis').style.display='inline-block';$('titreFormAvis').scrollIntoView({behavior:'smooth'});};
 $('addOffre').onclick=()=>{if((!$('oTitre').value.trim()&&!$('oImage').value.trim())||!$('oFin').value)return msg('❌ Mets un titre ou un flyer, et la date de fin.',false);ajouter('site/offres',{titre:$('oTitre').value.trim(),prix:$('oPrix').value.trim(),description:$('oDesc').value.trim(),image:$('oImage').value.trim(),fin:$('oFin').value,visible:$('oVisible').value==='true'},['oTitre','oPrix','oDesc','oImage','oFin']);};
 window.basculer=(chemin,id,visible)=>db.ref(chemin+'/'+id+'/visible').set(!visible);
 window.supprimer=(chemin,id)=>{if(confirm('Supprimer définitivement ?'))db.ref(chemin+'/'+id).remove();};
-function afficher(chemin,zone,rendu,actions){db.ref(chemin).on('value',snap=>{const data=snap.val()||{};if(chemin==='site/services')servicesData=data;const ids=Object.keys(data).sort((a,b)=>((data[a].ordre||99)-(data[b].ordre||99))||((data[b].creeLe||0)-(data[a].creeLe||0)));$(zone).innerHTML=ids.length?'':'<p>Rien pour le moment.</p>';ids.forEach(id=>{const d=data[id],div=document.createElement('div');div.className='item';div.innerHTML=rendu(d)+'<p><span class="badge '+(d.visible?'visible':'cache')+'">'+(d.visible?'Visible':'Caché')+'</span>'+(d.accueil?' <span class="badge visible">Accueil</span>':'')+'</p>'+(actions?actions(id):'')+'<button class="gris" onclick="basculer(\''+chemin+'\',\''+id+'\','+!!d.visible+')">'+(d.visible?'Cacher':'Afficher')+'</button> <button class="rouge" onclick="supprimer(\''+chemin+'\',\''+id+'\')">Supprimer</button>';$(zone).appendChild(div);});});}
+function afficher(chemin,zone,rendu,actions){db.ref(chemin).on('value',snap=>{const data=snap.val()||{};if(chemin==='site/services')servicesData=data;if(chemin==='site/avis')avisData=data;const ids=Object.keys(data).sort((a,b)=>((data[a].ordre||99)-(data[b].ordre||99))||((data[b].creeLe||0)-(data[a].creeLe||0)));$(zone).innerHTML=ids.length?'':'<p>Rien pour le moment.</p>';ids.forEach(id=>{const d=data[id],div=document.createElement('div');div.className='item';div.innerHTML=rendu(d)+'<p><span class="badge '+(d.visible?'visible':'cache')+'">'+(d.visible?'Visible':'Caché')+'</span>'+(d.accueil?' <span class="badge visible">Accueil</span>':'')+'</p>'+(actions?actions(id):'')+'<button class="gris" onclick="basculer(\''+chemin+'\',\''+id+'\','+!!d.visible+')">'+(d.visible?'Cacher':'Afficher')+'</button> <button class="rouge" onclick="supprimer(\''+chemin+'\',\''+id+'\')">Supprimer</button>';$(zone).appendChild(div);});});}
 function charger(){
  afficher('site/realisations','listeReal',d=>(d.photo?'<img src="'+esc(d.photo)+'" alt="">':'')+'<strong>'+esc(d.titre)+'</strong><br>'+esc(d.lieu)+'<br>'+esc(d.resultat));
  afficher('site/services','listeServices',d=>(d.photo?'<img src="'+esc(d.photo)+'" alt="">':'')+'<strong>'+esc(d.titre||d.nom)+'</strong> ('+esc(d.categorie==='kit'?'Kit':'Service')+', ordre '+esc(d.ordre||'-')+') : '+esc(d.prix)+'<br>'+esc(d.details||d.description).replace(/\n/g,'<br>'),id=>'<button onclick="modifierService(\''+id+'\')">✏️ Modifier</button> ');
+ afficher('site/avis','listeAvis',d=>'<span class="etoiles">'+'★'.repeat(d.etoiles||5)+'☆'.repeat(5-(d.etoiles||5))+'</span><br>« '+esc(d.commentaire)+' »<br><strong>'+esc(d.nom)+'</strong>'+(d.quartier?' - '+esc(d.quartier):'')+(d.service?' ('+esc(d.service)+')':'')+'<br>Ordre '+esc(d.ordre||'-'),id=>'<button onclick="modifierAvis(\''+id+'\')">✏️ Modifier</button> ');
  afficher('site/offres','listeOffres',d=>(d.image?'<img src="'+esc(d.image)+'" alt="">':'')+'<strong>'+esc(d.titre)+'</strong> : '+esc(d.prix)+'<br>'+esc(d.description)+'<br>Fin : '+esc(d.fin));
 }
 </script>
